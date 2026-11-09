@@ -55,6 +55,8 @@ In addition a speed can be set for the machine to run (`smSpeed`). This is a num
 smFlow = {{name="init", onload=true, restart=true}, {name="custom", restart=1}, "faction", {name="manual", restart=1}, "dialog", "setupboard", {name="mainboard", restart=true}, "cleanup"}
 ```
 
+* test: `a={b=1, d=7}; setTable(a, 2, "b"); result: a={b=2, d=7}`
+
 The default flow is specified in "smFlow", which is a list of the states in order. Each element is:
 * "name": A string, which is the state name or id
 * `{id="name", ...}`: A table with these parameters:

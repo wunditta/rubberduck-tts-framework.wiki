@@ -2,7 +2,7 @@
 
 The state machine (SM) is a generic flow control framework and is most usefule in cases where player inputs (e.g. dialogs) and scripted object manipulation intervene, which is typical for a setup procedure. The SM is implemented as a table of state functions (one function per state) and a default order (see SM Flow). A state does its work, then either the next state in the default order runs, or the state defines a different state to run next. In addition the trigger for the next state can be defined, i.e. immediately, waiting for a trigger (e.g. pushing a button, hotkey, dialog button), etc.
 
-The SM is a "Rubberduck TTS Framework" module (`statemachine.lua`) and depends on the following other modules: [**core**](core.md)
+The SM is a "Rubberduck TTS Framework" module (`statemachine.lua`) and depends on the following other modules: [**core.lua**](core.md)
 
 ## Member Variables
 

@@ -2,19 +2,19 @@
 
 The core module has essential helper functions often used in other modules, but may be helpful on their own.
 
-This and many other modules are designed to allow addons to be loaded into the game (e.g. additional card decks or a whole new expansion). Addons can have their own code and can integrate into the core code without the need to change it (e.g. new states for the SM, additional steps in a setup procedure, or even a completely different setup procedure). For more info see <a href="./addons"><img alt="addons" src="badges/addons-89790F-m.svg" height="17" align="absbottom"></a>.
+This and many other modules are designed to allow addons to be loaded into the game (e.g. additional card decks or a whole new expansion). Addons can have their own code and can integrate into the core code without the need to change it (e.g. new states for the SM, additional steps in a setup procedure, or even a completely different setup procedure). For more info see <a href="./addons"><img alt="addons" src="badges/addons-89790F-m.svg" height="15" align="absbottom"></a>.
 
 This is a module of the "Rubberduck TTS Framework" with basic functions, so all other modules of the framework depend on.
 
 ## Member Variables
 
-| Variable | Description |    Type   
+| Variable | Description |  Type 
 |---|---|---|
-| [`boardsRTF={}`](#Places) | A table of base objects for placesRTF, mostly boardsRTF or mats with snap points. Those may have multiple states. | <img alt="tab" src="badges/tab-c1c1c1.svg" height="17" align="absbottom">
-| [`onSaveLoadFuncsRTF={}`](#onSaveLoadFuncsRTF) | A table holding functions to be all run upon game save and load. | <img alt="func{}" src="badges/func-tab-E07551.svg" height="17" align="absbottom">
-| [`PersistentDataRTF={}`](#PersistentDataRTF) <img alt="tab" src="badges/tab-c1c1c1.svg" height="17" align="absbottom"> | A table to store persistent data in (survives save and load). | <img alt="tab" src="badges/tab-c1c1c1.svg" height="17" align="absbottom">
-| [`placesRTF={}`](#Places) | A table of keyed items, where the key is the place and the value specifies a snap point, a container, or a zone. | <img alt="tab" src="badges/tab-c1c1c1.svg" height="17" align="absbottom">
-| [`prefsRTF`](#prefsRTF) | A table holding the user settings for the framework | <img alt="tab" src="badges/tab-c1c1c1.svg" height="17" align="absbottom">
+| [`boardsRTF={}`](#Places) | A table of base objects for placesRTF, mostly boardsRTF or mats with snap points. Those may have multiple states. | <img alt="tab" src="badges/tab-c1c1c1.svg" height="15" align="absbottom">
+| [`onSaveLoadFuncsRTF={}`](#onSaveLoadFuncsRTF) | A table holding functions to be all run upon game save and load. | <img alt="func{}" src="badges/func-tab-E07551.svg" height="15" align="absbottom">
+| [`PersistentDataRTF={}`](#PersistentDataRTF) <img alt="tab" src="badges/tab-c1c1c1.svg" height="15" align="absbottom"> | A table to store persistent data in (survives save and load). | <img alt="tab" src="badges/tab-c1c1c1.svg" height="15" align="absbottom">
+| [`placesRTF={}`](#Places) | A table of keyed items, where the key is the place and the value specifies a snap point, a container, or a zone. | <img alt="tab" src="badges/tab-c1c1c1.svg" height="15" align="absbottom">
+| [`prefsRTF`](#prefsRTF) | A table holding the user settings for the framework | <img alt="tab" src="badges/tab-c1c1c1.svg" height="15" align="absbottom">
 
 ### prefsRTF<a name="prefsRTF"></a>
 
@@ -31,16 +31,16 @@ setPref("getSnapPos.relative", true)
 
 ## Function Summary
 
-| Function | Description |  Return  | prefsRTF
+| Function | Description | Return | prefsRTF
 |---|---|---|---|
-| [`getPersist`](#getPersist) | Retrieves persistent data from `PersistentData` with [`getTable`](#getTable). | <img alt="tab" src="badges/tab-c1c1c1.svg" height="17" align="absbottom"> | -
-| [<code>getPref(path <img alt="str" src="badges/str-acc39b-12.svg" height="13" align="absbottom"><img alt="tab" src="badges/tab-c1c1c1-12.svg" height="13" align="absbottom">)</code>](#prefsRTF) | Gets a preference with the specified path (either e.g. "opts.players.white", or {"opt", "players", "white"}).
-| [`getTable`](#getTable) | This function gets a value of a key-value table regardless on which nested level. This is an alternative to a\[k1]\[k2], or a.k1.k2, but avoids an error if any nest key is nil. | <img alt="tab" src="badges/tab-c1c1c1.svg" height="17" align="absbottom"> | -
-| [<code>onSaveLoadFuncsRTF={order={persistent=0}, persistent=func(event <img alt="str" src="badges/str-acc39b-12.svg" height="13" align="absbottom">)}</code>](#onSaveLoadFuncsRTF) | A table holding functions to be all run upon game save and load. Add your own functions if you need to run code then. | <img alt="func{}" src="badges/func-tab-E07551.svg" height="17" align="absbottom"> | -
-| [<code>regPersistentData(varname <img alt="str" src="badges/str-acc39b-12.svg" height="13" align="absbottom">)</code>](#addPersistentKey) | Register a variable to be persistent over saving and loading (otherwise the value is lost). | - | -
-| [`setPersist`](#setPersist) | Retrieves persistent data from `Opts` with [`setTable`](#setTable). | <img alt="tab" src="badges/tab-c1c1c1.svg" height="17" align="absbottom"> | -
-| [<code>setPref(path <img alt="str" src="badges/str-acc39b-12.svg" height="13" align="absbottom"><img alt="tab" src="badges/tab-c1c1c1-12.svg" height="13" align="absbottom">, value <img alt="any" src="badges/any-e0e270-12.svg" height="13" align="absbottom">)</code>](#prefsRTF) | Sets a preference with the specified path (either e.g. "opts.players.white", or {"opt", "players", "white"}). For built-in functions the first level is the function name, the second the key. For your own purpose use a unique first level key. To **delete** a preference specify the value as `nil`.
-| [<code>setTable(tgt <img alt="any{}" src="badges/any-tab-e0e270-12.svg" height="13" align="absbottom">, src <img alt="any" src="badges/any-e0e270-12.svg" height="13" align="absbottom"><img alt="any{}" src="badges/any-tab-e0e270-12.svg" height="13" align="absbottom">, keys <img alt="str{}" src="badges/str-tab-acc39b-12.svg" height="13" align="absbottom">, insert <img alt="bool" src="badges/bool-be9fad-12.svg" height="13" align="absbottom"><img alt="num" src="badges/num-d48e87-12.svg" height="13" align="absbottom">)</code>](#setTable) | Sets a value into a key-value table regardless on which nested level with different options how the value(s) are joined with existing values for flat lists. | <img alt="tab" src="badges/tab-c1c1c1.svg" height="17" align="absbottom"> | -
+| [`getPersist`](#getPersist) | Retrieves persistent data from `PersistentData` with [`getTable`](#getTable). | <img alt="tab" src="badges/tab-c1c1c1.svg" height="15" align="absbottom"> | -
+| [<code>getPref(path <img alt="str" src="badges/str-acc39b.svg" height="15" align="absbottom"><img alt="tab" src="badges/tab-c1c1c1.svg" height="15" align="absbottom">)</code>](#prefsRTF) | Gets a preference with the specified path (either e.g. "opts.players.white", or {"opt", "players", "white"}).
+| [`getTable`](#getTable) | This function gets a value of a key-value table regardless on which nested level. This is an alternative to a\[k1]\[k2], or a.k1.k2, but avoids an error if any nest key is nil. | <img alt="tab" src="badges/tab-c1c1c1.svg" height="15" align="absbottom"> | -
+| [<code>onSaveLoadFuncsRTF={order={persistent=0}, persistent=func(event <img alt="str" src="badges/str-acc39b.svg" height="15" align="absbottom">)}</code>](#onSaveLoadFuncsRTF) | A table holding functions to be all run upon game save and load. Add your own functions if you need to run code then. | <img alt="func{}" src="badges/func-tab-E07551.svg" height="15" align="absbottom"> | -
+| [<code>regPersistentData(varname <img alt="str" src="badges/str-acc39b.svg" height="15" align="absbottom">)</code>](#addPersistentKey) | Register a variable to be persistent over saving and loading (otherwise the value is lost). | - | -
+| [`setPersist`](#setPersist) | Retrieves persistent data from `Opts` with [`setTable`](#setTable). | <img alt="tab" src="badges/tab-c1c1c1.svg" height="15" align="absbottom"> | -
+| [<code>setPref(path <img alt="str" src="badges/str-acc39b.svg" height="15" align="absbottom"><img alt="tab" src="badges/tab-c1c1c1.svg" height="15" align="absbottom">, value <img alt="any" src="badges/any-e0e270.svg" height="15" align="absbottom">)</code>](#prefsRTF) | Sets a preference with the specified path (either e.g. "opts.players.white", or {"opt", "players", "white"}). For built-in functions the first level is the function name, the second the key. For your own purpose use a unique first level key. To **delete** a preference specify the value as `nil`.
+| [<code>setTable(tgt <img alt="any{}" src="badges/any-tab-e0e270.svg" height="15" align="absbottom">, src <img alt="any" src="badges/any-e0e270.svg" height="15" align="absbottom"><img alt="any{}" src="badges/any-tab-e0e270.svg" height="15" align="absbottom">, keys <img alt="str{}" src="badges/str-tab-acc39b.svg" height="15" align="absbottom">, insert <img alt="bool" src="badges/bool-be9fad.svg" height="15" align="absbottom"><img alt="num" src="badges/num-d48e87.svg" height="15" align="absbottom">)</code>](#setTable) | Sets a value into a key-value table regardless on which nested level with different options how the value(s) are joined with existing values for flat lists. | <img alt="tab" src="badges/tab-c1c1c1.svg" height="15" align="absbottom"> | -
 
 ### onSaveLoadFuncsRTF<a name="onSaveLoadFuncsRTF"></a>
 
@@ -81,13 +81,13 @@ Sets or joins one or multiple values into a table and returns the final table. T
 
 #### Parameters
 
-* **`tgt`** <img alt="tab" src="badges/tab-c1c1c1.svg" height="17" align="absbottom">: The table to be changed (is changed as it is given as reference)
-* **`src`** <img alt="any" src="badges/any-e0e270.svg" height="17" align="absbottom">: The value to be set into the table. Use value "nil" (with insert=nil) to remove a nested table. Use "{}" to create an empty nested table. The default behavior is that existing keys are replaced with val, new keys are created and val is assigned. This can be changed with "insert"
-* **`src{}`** <img alt="any{}" src="badges/any-tab-e0e270.svg" height="17" align="absbottom">: MULTI assignment: If you provide multiple values as flat table (no key-val), you can set values to multiple keys at once. The last key in "keys" MUST be a table (see examples "g"). All those keys are getting assigned the corresponding value form the "val" table. AUTOREPEAT: If there are less values than keys, the last value will be assigned to the remaining keys (see examples "f" and "h"), except if insert=4 or 6. Note: val={1}/key={"a","b","c"} will fill {"a","b","c"} with {1,1,1}, but if val={nil,1}, then it will fill with {nil,1,1}
-* **`keys`** <img alt="str{}" src="badges/str-tab-acc39b.svg" height="17" align="absbottom">: Any number of keys (at least 1) as table, where each subsequent key defines a nested table of the key before. NOTE: If you pass keys as variable it is overwritten by the function. To prevent this pass a copy (see table.copy).
-* **`keys`** <img alt="str" src="badges/str-acc39b.svg" height="17" align="absbottom">: Alternatively to a key list you can specify a key path as string, e.g. "opts.players.white".
+* **`tgt`** <img alt="tab" src="badges/tab-c1c1c1.svg" height="15" align="absbottom">: The table to be changed (is changed as it is given as reference)
+* **`src`** <img alt="any" src="badges/any-e0e270.svg" height="15" align="absbottom">: The value to be set into the table. Use value "nil" (with insert=nil) to remove a nested table. Use "{}" to create an empty nested table. The default behavior is that existing keys are replaced with val, new keys are created and val is assigned. This can be changed with "insert"
+* **`src{}`** <img alt="any{}" src="badges/any-tab-e0e270.svg" height="15" align="absbottom">: MULTI assignment: If you provide multiple values as flat table (no key-val), you can set values to multiple keys at once. The last key in "keys" MUST be a table (see examples "g"). All those keys are getting assigned the corresponding value form the "val" table. AUTOREPEAT: If there are less values than keys, the last value will be assigned to the remaining keys (see examples "f" and "h"), except if insert=4 or 6. Note: val={1}/key={"a","b","c"} will fill {"a","b","c"} with {1,1,1}, but if val={nil,1}, then it will fill with {nil,1,1}
+* **`keys`** <img alt="str{}" src="badges/str-tab-acc39b.svg" height="15" align="absbottom">: Any number of keys (at least 1) as table, where each subsequent key defines a nested table of the key before. NOTE: If you pass keys as variable it is overwritten by the function. To prevent this pass a copy (see table.copy).
+* **`keys`** <img alt="str" src="badges/str-acc39b.svg" height="15" align="absbottom">: Alternatively to a key list you can specify a key path as string, e.g. "opts.players.white".
 * **`keys=nil`**: If keys is nil then var must be a flat array (no key=val pairs, just values). val will be inserted as specified by insert.
-* **`insert`** <img alt="bool" src="badges/bool-be9fad.svg" height="17" align="absbottom"> <img alt="num" src="badges/num-d48e87.svg" height="17" align="absbottom">: How to insert val in var.
+* **`insert`** <img alt="bool" src="badges/bool-be9fad.svg" height="15" align="absbottom"> <img alt="num" src="badges/num-d48e87.svg" height="15" align="absbottom">: How to insert val in var.
   * 0/nil: Add/Replace: Add new values, replace existing. Use this to remove a key completely (e.g. {var, nil, {"a", "b"}} to remove key "b" in sub-table "a")
   * 1/true: Join: The values from val (flat table) are inserted into the existing table (see example 1d), or a new table is created, i.e. the result is always a table (for the last key), regardless if val is a table or not:
     * If the last key does not exist, then a new table(!) is created and then the new values are inserted into this (see example 1c).
@@ -163,7 +163,7 @@ Examples are grouped with the number of the insert mode. Examples with the same 
 
 | Function | Description | Return | prefsRTF
 |---|---|---|---|
-| [<code>argsRTF(params <img alt="tab" src="badges/tab-c1c1c1-12.svg" height="13" align="absbottom">, specs <img alt="tab" src="badges/tab-c1c1c1-12.svg" height="13" align="absbottom">, noset <img alt="bool" src="badges/bool-be9fad-12.svg" height="13" align="absbottom"><img alt="tab" src="badges/tab-c1c1c1-12.svg" height="13" align="absbottom">, name <img alt="str" src="badges/str-acc39b-12.svg" height="13" align="absbottom">)</code>](#argsRTF) | A helper function used by most functions to normalize the given parameters as table with honoring `prefsRTF`. | <img alt="tab" src="badges/tab-c1c1c1.svg" height="17" align="absbottom"> | -
+| [<code>argsRTF(params <img alt="tab" src="badges/tab-c1c1c1.svg" height="15" align="absbottom">, specs <img alt="tab" src="badges/tab-c1c1c1.svg" height="15" align="absbottom">, noset <img alt="bool" src="badges/bool-be9fad.svg" height="15" align="absbottom"><img alt="tab" src="badges/tab-c1c1c1.svg" height="15" align="absbottom">, name <img alt="str" src="badges/str-acc39b.svg" height="15" align="absbottom">)</code>](#argsRTF) | A helper function used by most functions to normalize the given parameters as table with honoring `prefsRTF`. | <img alt="tab" src="badges/tab-c1c1c1.svg" height="15" align="absbottom"> | -
 | `onLoad` | This function is <a href="https://api.tabletopsimulator.com/events/#onload">called by TTS automatically</a>. It runs all `onSaveLoadFuncsRTF` with the parameter "load". | - | -
 | `onSave` | This function is <a href="https://api.tabletopsimulator.com/events/#onsave">called by TTS automatically</a>. It runs all `onSaveLoadFuncsRTF` with the parameter "save". The return value of `persistent` is the hardcoded return value for `onSave`. | - | -
 | [`onSaveLoadFuncsRTF.persistent`](#PersistentDataRTF) | Saves and loads the whole table `PersistentDataRTF` JSON encoded. | - | -
@@ -182,12 +182,12 @@ The value of a paramter is determined by: provided value >>> `prefsRTF.<name>.<p
 
 #### Parameters
 
-* **`params`** <img alt="any" src="badges/any-e0e270.svg" height="17" align="absbottom"> <img alt="tab" src="badges/tab-c1c1c1.svg" height="17" align="absbottom">: The parameter for the function as single parameter of any type, or as keyless list, or as keyed table.
-* **`specs`** <img alt="tab" src="badges/tab-c1c1c1.svg" height="17" align="absbottom">: Holds two things:
+* **`params`** <img alt="any" src="badges/any-e0e270.svg" height="15" align="absbottom"> <img alt="tab" src="badges/tab-c1c1c1.svg" height="15" align="absbottom">: The parameter for the function as single parameter of any type, or as keyless list, or as keyed table.
+* **`specs`** <img alt="tab" src="badges/tab-c1c1c1.svg" height="15" align="absbottom">: Holds two things:
   * The keys for the parameters as flat list (in the order they should be provided)
   * The default values as keyed items
-* **`settings=true`** <img alt="bool" src="badges/bool-be9fad.svg" height="17" align="absbottom"> <img alt="tab" src="badges/tab-c1c1c1.svg" height="17" align="absbottom">: If `false` values in `prefsRTF` are ignored, thus preventing this functionality. Instead of true/false a table can be provided with the keys of the parameters, which are supported (settings for unlisted keys are ignored).
-* **`name`** <img alt="str" src="badges/str-acc39b.svg" height="17" align="absbottom">: The function name to get the values from `prefsRTF`, thus only needs to be set if noset is not `true`. (Note: Unfortunately there is no way to get the name of the current function, so it is necessary to provide it.)
+* **`settings=true`** <img alt="bool" src="badges/bool-be9fad.svg" height="15" align="absbottom"> <img alt="tab" src="badges/tab-c1c1c1.svg" height="15" align="absbottom">: If `false` values in `prefsRTF` are ignored, thus preventing this functionality. Instead of true/false a table can be provided with the keys of the parameters, which are supported (settings for unlisted keys are ignored).
+* **`name`** <img alt="str" src="badges/str-acc39b.svg" height="15" align="absbottom">: The function name to get the values from `prefsRTF`, thus only needs to be set if noset is not `true`. (Note: Unfortunately there is no way to get the name of the current function, so it is necessary to provide it.)
 
 #### Example
 
@@ -217,7 +217,7 @@ The table `PersistentDataRTF` is provided by default to store persistent data. I
 
 ##### Parameters
 
-* **<code>varname <img alt="str" src="badges/str-acc39b-12.svg" height="13" align="absbottom"></code>**: The name of the variable to be stored persistently.
+* **<code>varname <img alt="str" src="badges/str-acc39b.svg" height="15" align="absbottom"></code>**: The name of the variable to be stored persistently.
 
 ##### Example
 

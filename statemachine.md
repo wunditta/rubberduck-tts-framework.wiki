@@ -2,7 +2,7 @@
 
 The state machine (SM) is a generic flow control framework and is most usefule in cases where player inputs (e.g. dialogs) and scripted object manipulation intervene, which is typical for a setup procedure. The SM is implemented as a table of state functions (one function per state) and a default order (see SM Flow). A state does its work, then either the next state in the default order runs, or the state defines a different state to run next. In addition the trigger for the next state can be defined, i.e. immediately, waiting for a trigger (e.g. pushing a button, hotkey, dialog button), etc.
 
-The SM is a "Rubberduck TTS Framework" module (`statemachine.lua`) and depends on the following other modules: [**core.lua**](core)
+The SM is a "Rubberduck TTS Framework" module (`statemachine.lua`) and depends on the following other modules: [**core.lua**](core.md)
 
 ## Member Variables
 
@@ -42,7 +42,6 @@ smFuncs = {
 Each state can define the next state. For a linear default flow it is easier to define the flow upfront.
 
 No matter how the order is determined there is always only one state, which is the "current state":
-
 * "Active state": If a state is running it is the running ("active") state.
 * "Pending state": If no state is running it is the one which will be started next ("pending").
 * Immediately after a state has finished the (new) "current state" is set, either it was specified in the finished state or the next one from the default flow will be taken.
@@ -57,7 +56,6 @@ smFlow = {{name="init", onload=true, restart=true}, {name="custom", restart=1}, 
 ```
 
 The default flow is specified in "smFlow", which is a list of the states in order. Each element is:
-
 * "name": A string, which is the state name or id
 * `{id="name", ...}`: A table with these parameters:
   * `id`: The state name. A plain string is the same as `{id="name"}`.

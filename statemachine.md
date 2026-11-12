@@ -33,7 +33,7 @@ sm.flowpresets = {
 
 | Variable | Description | Type
 |---|---|---|
-| [`FlowSM`](#defaultflow) | A table of strings or tables, specifying the default order of the states | <img alt="str" src="badges/str-ececec.svg" height="18" align="texttop"><img alt="func{}" src="badges/func-tab-e6d8ff.svg" height="18" align="texttop">
+| [`FlowSM`](#defaultflow) | A table of strings or tables, specifying the default order of the states | <img alt="str" src="badges/str-ececec.svg" height="18" align="texttop"> <img alt="func{}" src="badges/func-tab-e6d8ff.svg" height="18" align="texttop">
 | [`FuncsSM`](#FuncsSM) | A table of state functions, one for each state: `FuncsSM.setup = function(ctx) … end`. | <img alt="func{}" src="badges/func-tab-e6d8ff.svg" height="18" align="texttop">
 | [`TextsSM`](#TextsSM) | A table with a subtables with texts to be shown before and after each state | <img alt="tab{}" src="badges/tab-tab-cfe2ff.svg" height="18" align="texttop">
 
@@ -41,7 +41,7 @@ sm.flowpresets = {
 
 The table holding all state functions, i.e. when the SM is triggered the function with the name equal to the **current state** is called. The "ids" in the default flow defined in `FlowSM` must also reference to the same names.
 
-* Function definition: <code>FuncsSM.\<name> = function(stateinfo <img alt="tab" src="badges/tab-cfe2ff.svg" height="18" align="texttop">) ... return "preset" end</code>
+* Function definition: <code>FuncsSM.\<name> = function(stateinfo <img alt="tab" src="badges/tab-cfe2ff-16.svg" height="16" align="texttop">) ... return "preset" end</code>
 * States are run inside a coroutine, thus they run in parallel to the rest of the code.
 * A state must not call `runSM` itself, if the next state should be started immediately use `setFlowSM{restart=true}`.
 
@@ -91,17 +91,17 @@ TextsSM = {
 | [`addExceptionSM(!!!!!!!!!)`](#addExceptionSM) | Registers an exception (notification, warning, or error) which can display a dialog and may also define how the SM will advance. Also see [Exceptions](#Exceptions). | - | -
 | [`getExceptionSM()`](#getExceptionSM) | Returns 1) the history (exceptions) as table of sub-tables (one for each exception: `{type=, description=, severity=, special=}`), and 2) the highest severity rating of all exceptions. | <img alt="tab{}" src="badges/tab-tab-cfe2ff.svg" height="18" align="texttop">, <img alt="num" src="badges/num-ececec.svg" height="18" align="texttop"> | -
 | [`getFlagSM()`](#flags) |
-| <code>getFlowIndexSM(state=current state <img alt="str" src="badges/str-ececec.svg" height="18" align="texttop">)</code> | Returns the index number of the specified (or current) state within `FlowSM`.<br>\* `false`: If not found<br>\* `0`: SM never run<br>\* `-1`: SM finished | <img alt="num" src="badges/num-ececec.svg" height="18" align="texttop"> | -
-| <code>getFlowNameSM(stateindex=current state <img alt="num" src="badges/num-ececec.svg" height="18" align="texttop">)</code> | Returns the id (name) of the specified (or current) state within `FlowSM`.<br>\* `false`: If index is out of bounds<br>\* `""`: if SM never run or is finished | <img alt="str" src="badges/str-ececec.svg" height="18" align="texttop"> | -
+| <code>getFlowIndexSM(state=current state <img alt="str" src="badges/str-ececec-16.svg" height="16" align="texttop">)</code> | Returns the index number of the specified (or current) state within `FlowSM`.<br>\* `false`: If not found<br>\* `0`: SM never run<br>\* `-1`: SM finished | <img alt="num" src="badges/num-ececec.svg" height="18" align="texttop"> | -
+| <code>getFlowNameSM(stateindex=current state <img alt="num" src="badges/num-ececec-16.svg" height="16" align="texttop">)</code> | Returns the id (name) of the specified (or current) state within `FlowSM`.<br>\* `false`: If index is out of bounds<br>\* `""`: if SM never run or is finished | <img alt="str" src="badges/str-ececec.svg" height="18" align="texttop"> | -
 | [`getStateSM()`](#flowcontrol) | Returns 1) the "current state" (string) and 2) a table with all [`state parameters`](#stateinfo) `{prev, state, next, advance, restart, onload}`. | <img alt="str" src="badges/str-ececec.svg" height="18" align="texttop">, <img alt="tab" src="badges/tab-cfe2ff.svg" height="18" align="texttop"> | -
 | `isLockedSM()` | Returns `true` if the SM is currently locked, i.e. `smRun` will do nothing. Usually this is while the SM is running (main exceptions are dialogs).
-| <code>isOrAfterFlowSM(state <img alt="str" src="badges/str-ececec.svg" height="18" align="texttop">)</code> | Returns `true` if current state is equal to or past the specified state within `FlowSM`, `false` if it is before. Returns `nil` if either the current or the specified states are not found in `FlowSM`. | <img alt="bool" src="badges/bool-ececec.svg" height="18" align="texttop"> | -
+| <code>isOrAfterFlowSM(state <img alt="str" src="badges/str-ececec-16.svg" height="16" align="texttop">)</code> | Returns `true` if current state is equal to or past the specified state within `FlowSM`, `false` if it is before. Returns `nil` if either the current or the specified states are not found in `FlowSM`. | <img alt="bool" src="badges/bool-ececec.svg" height="18" align="texttop"> | -
 | `isRunningSM()` | Returns `true` if a state is currently running, false if in sleep mode. | <img alt="bool" src="badges/bool-ececec.svg" height="18" align="texttop"> | -
 | `isFinishedSM()` | Returns `true` if the last state has run (SM is permanently inactive). | <img alt="bool" src="badges/bool-ececec.svg" height="18" align="texttop"> | -
 | `lockSM()` | If used while a state is running it serves as a flag to keep the SM locked after the state has finished (e.g. for dialogs). If used while in sleep mode the SM is locked, so a new state cannot be started. | - | -
 | [`setFlagSM()`](#flags) |
-| [<code>setFlowSM(next <img alt="str" src="badges/str-ececec.svg" height="18" align="texttop">, advance <img alt="bool" src="badges/bool-ececec.svg" height="18" align="texttop">, restart <img alt="bool" src="badges/bool-ececec.svg" height="18" align="texttop"><img alt="num" src="badges/num-ececec.svg" height="18" align="texttop">, onload <img alt="bool" src="badges/bool-ececec.svg" height="18" align="texttop">)</code>](#stateinfo) | This is the only way you should use to set the next state or to control the flow (except for return value of `FuncsSM` function). Any specified parameter (not nil) will override any default values (e.g. `FlowSM`) when the next state is determined (forced behavior). | - | -
-| [<code>runSM(speed <img alt="num" src="badges/num-ececec.svg" height="18" align="texttop">)</code>](#flowcontrol) | Runs the current state's function (`FuncsSM`) in a coroutine. This is the only way to start the SM. The state is only run, if no other state is currently running. After the state has finished the next state may be called immediately depending on `speed`. | - | -
+| [<code>setFlowSM(next <img alt="str" src="badges/str-ececec-16.svg" height="16" align="texttop">, advance <img alt="bool" src="badges/bool-ececec-16.svg" height="16" align="texttop">, restart <img alt="bool" src="badges/bool-ececec-16.svg" height="16" align="texttop"> <img alt="num" src="badges/num-ececec-16.svg" height="16" align="texttop">, onload <img alt="bool" src="badges/bool-ececec-16.svg" height="16" align="texttop">)</code>](#stateinfo) | This is the only way you should use to set the next state or to control the flow (except for return value of `FuncsSM` function). Any specified parameter (not nil) will override any default values (e.g. `FlowSM`) when the next state is determined (forced behavior). | - | -
+| [<code>runSM(speed <img alt="num" src="badges/num-ececec-16.svg" height="16" align="texttop">)</code>](#flowcontrol) | Runs the current state's function (`FuncsSM`) in a coroutine. This is the only way to start the SM. The state is only run, if no other state is currently running. After the state has finished the next state may be called immediately depending on `speed`. | - | -
 | `unlockSM()` | Unlocks the SM so a new state can be started. Note: Only use this if no state is running, otherwise this will be ignored. Returns `true` if the lock was successful, otherwise `false`. | <img alt="bool" src="badges/bool-ececec.svg" height="18" align="texttop"> | -
 
 ## Function Details
@@ -135,7 +135,7 @@ The following parameters are central for the SM and hold the state info and info
 
 * **`prev`** <img alt="str" src="badges/str-ececec.svg" height="18" align="texttop">: The id (name) of the previously run state (may not follow the order in `FlowSM`).
 * **`state`** <img alt="str" src="badges/str-ececec.svg" height="18" align="texttop">: The id (name) of the current state.
-* **`next`** <img alt="str" src="badges/str-ececec.svg" height="18" align="texttop"><img alt="num" src="badges/num-ececec.svg" height="18" align="texttop"><img alt="bool" src="badges/bool-ececec.svg" height="18" align="texttop">: Specifies the next state to run:
+* **`next`** <img alt="str" src="badges/str-ececec.svg" height="18" align="texttop"> <img alt="num" src="badges/num-ececec.svg" height="18" align="texttop"> <img alt="bool" src="badges/bool-ececec.svg" height="18" align="texttop">: Specifies the next state to run:
   * "id" <img alt="str" src="badges/str-ececec.svg" height="18" align="texttop">: The id/name of the state, i.e. the name of a `FuncsSM` function.
   * `false` <img alt="bool" src="badges/bool-ececec.svg" height="18" align="texttop">: Will return to the previously run state (which not neceassarily is the one before in `FlowSM`).
   * `-1/0/1+` <img alt="num" src="badges/num-ececec.svg" height="18" align="texttop">: A positive number will set the corresponding state in `FlowSM`; 0 resets the SM (as if never ran); -1 finishes the SM (no state function will be called by `runSM`).
@@ -274,8 +274,8 @@ FuncsSM = {
 
 | Function | Description | Return | prefsRTF
 |---|---|---|---|
-| <code>advanceStateSM(speed <img alt="num" src="badges/num-ececec.svg" height="18" align="texttop">)</code> | The code actually determining the next state (and may also call runSM() if restart~=false). It needs to be a separate function as it is called by runSM() after a state is finished and by a dialog when pressing OK. | - | -
-| <code>onSaveLoadFuncsRTF.statemachine(event <img alt="str" src="badges/str-ececec.svg" height="18" align="texttop">)</code> | Runs the the SM if the current state has `onload=true` (the function has `onSaveLoadFuncsRTF.order.statemachine = 190`). | - | -
+| <code>advanceStateSM(speed <img alt="num" src="badges/num-ececec-16.svg" height="16" align="texttop">)</code> | The code actually determining the next state (and may also call runSM() if restart~=false). It needs to be a separate function as it is called by runSM() after a state is finished and by a dialog when pressing OK. | - | -
+| <code>onSaveLoadFuncsRTF.statemachine(event <img alt="str" src="badges/str-ececec-16.svg" height="16" align="texttop">)</code> | Runs the the SM if the current state has `onload=true` (the function has `onSaveLoadFuncsRTF.order.statemachine = 190`). | - | -
 
 ## Functions
 

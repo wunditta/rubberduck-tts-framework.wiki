@@ -2,7 +2,7 @@
 
 The state machine (SM) is a generic flow control framework and is most usefule in cases where player inputs (e.g. dialogs) and scripted object manipulation intervene, which is typical for a setup procedure. The SM is implemented as a table of state functions (`FuncsSM`, one function per state) and a default order (see `FlowSM`). A state does its work, then either the next state in the default order runs, or the state defines a different state to run next. In addition the trigger for the next state can be defined, i.e. immediately, waiting for a trigger (e.g. pushing a button, hotkey, dialog button), etc.
 
-This and many other modules are designed to allow addons to be loaded into the game (e.g. additional card decks or a whole new expansion). Addons can have their own code and can integrate into the core code without the need to change it (e.g. new states for the SM, additional steps in a setup procedure, or even a completely different setup procedure). For more info see <a href="./addons"><img alt="addons" src="badges/addons-B7A114-m.svg" height="18" align="texttop"></a>.
+This and many other modules are designed to allow addons to be loaded into the game (e.g. additional card decks or a whole new expansion). Addons can have their own code and can integrate into the core code without the need to change it (e.g. new states for the SM, additional steps in a setup procedure, or even a completely different setup procedure). For more info see <a href="./addons"><img alt="addons" src="badges/addons-89790F-m.svg" height="18" align="texttop"></a>.
 
 This is a module of the "Rubberduck TTS Framework" and depends on these other modules: <a href="./core"><img alt="core" src="badges/core-666666-m.svg" height="18" align="texttop"></a>
 
@@ -33,8 +33,8 @@ sm.flowpresets = {
 
 | Variable | Description |        Type       
 |---|---|---|
-| [`FlowSM`](#defaultflow) | A table of strings or tables, specifying the default order of the states | <img alt="str" src="badges/str-acc39b.svg" height="18" align="texttop"> <img alt="func{}" src="badges/func-tab-de4816.svg" height="18" align="texttop">
-| [`FuncsSM`](#FuncsSM) | A table of state functions, one for each state: `FuncsSM.setup = function(ctx) … end`. | <img alt="func{}" src="badges/func-tab-de4816.svg" height="18" align="texttop">
+| [`FlowSM`](#defaultflow) | A table of strings or tables, specifying the default order of the states | <img alt="str" src="badges/str-acc39b.svg" height="18" align="texttop"> <img alt="func{}" src="badges/func-tab-E07551.svg" height="18" align="texttop">
+| [`FuncsSM`](#FuncsSM) | A table of state functions, one for each state: `FuncsSM.setup = function(ctx) … end`. | <img alt="func{}" src="badges/func-tab-E07551.svg" height="18" align="texttop">
 | [`TextsSM`](#TextsSM) | A table with a subtables with texts to be shown before and after each state | <img alt="tab{}" src="badges/tab-tab-c1c1c1.svg" height="18" align="texttop">
 
 ### FuncsSM<a name="FuncsSM"></a>

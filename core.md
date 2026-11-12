@@ -10,11 +10,11 @@ This is a module of the "Rubberduck TTS Framework" with basic functions, so all 
 
 | Variable | Description | Type
 |---|---|---|
-| [`boardsRTF={}`](#Places) | A table of base objects for placesRTF, mostly boardsRTF or mats with snap points. Those may have multiple states. | <img alt="tab" src="badges/tab-cfe2ff.svg" height="18" align="texttop">
-| [`onSaveLoadFuncsRTF={}`](#onSaveLoadFuncsRTF) | A table holding functions to be all run upon game save and load. | <img alt="func{}" src="badges/func-tab-e6d8ff.svg" height="18" align="texttop">
-| [`PersistentDataRTF={}`](#PersistentDataRTF) <img alt="tab" src="badges/tab-cfe2ff.svg" height="18" align="texttop"> | A table to store persistent data in (survives save and load). | <img alt="tab" src="badges/tab-cfe2ff.svg" height="18" align="texttop">
-| [`placesRTF={}`](#Places) | A table of keyed items, where the key is the place and the value specifies a snap point, a container, or a zone. | <img alt="tab" src="badges/tab-cfe2ff.svg" height="18" align="texttop">
-| [`prefsRTF`](#prefsRTF) | A table holding the user settings for the framework | <img alt="tab" src="badges/tab-cfe2ff.svg" height="18" align="texttop">
+| [`boardsRTF={}`](#Places) | A table of base objects for placesRTF, mostly boardsRTF or mats with snap points. Those may have multiple states. | <img alt="tab" src="badges/tab-cfe2ff.svg" height="18" align="texttop">       
+| [`onSaveLoadFuncsRTF={}`](#onSaveLoadFuncsRTF) | A table holding functions to be all run upon game save and load. | <img alt="func{}" src="badges/func-tab-e6d8ff.svg" height="18" align="texttop">             
+| [`PersistentDataRTF={}`](#PersistentDataRTF) <img alt="tab" src="badges/tab-cfe2ff.svg" height="18" align="texttop"> | A table to store persistent data in (survives save and load). | <img alt="tab" src="badges/tab-cfe2ff.svg" height="18" align="texttop">       
+| [`placesRTF={}`](#Places) | A table of keyed items, where the key is the place and the value specifies a snap point, a container, or a zone. | <img alt="tab" src="badges/tab-cfe2ff.svg" height="18" align="texttop">       
+| [`prefsRTF`](#prefsRTF) | A table holding the user settings for the framework | <img alt="tab" src="badges/tab-cfe2ff.svg" height="18" align="texttop">       
 
 ### prefsRTF<a name="prefsRTF"></a>
 
@@ -33,14 +33,14 @@ setPref("getSnapPos.relative", true)
 
 | Function | Description | Return | prefsRTF
 |---|---|---|---|
-| [`getPersist`](#getPersist) | Retrieves persistent data from `PersistentData` with [`getTable`](#getTable). | <img alt="tab" src="badges/tab-cfe2ff.svg" height="18" align="texttop"> | -
-| [<code>getPref(path <img alt="str" src="badges/str-ececec-16.svg" height="16" align="texttop"> <img alt="tab" src="badges/tab-cfe2ff-16.svg" height="16" align="texttop">)</code>](#prefsRTF) | Gets a preference with the specified path (either e.g. "opts.players.white", or {"opt", "players", "white"}).
-| [`getTable`](#getTable) | This function gets a value of a key-value table regardless on which nested level. This is an alternative to a\[k1]\[k2], or a.k1.k2, but avoids an error if any nest key is nil. | <img alt="tab" src="badges/tab-cfe2ff.svg" height="18" align="texttop"> | -
-| [<code>onSaveLoadFuncsRTF={order={persistent=0}, persistent=func(event <img alt="str" src="badges/str-ececec-16.svg" height="16" align="texttop">)}</code>](#onSaveLoadFuncsRTF) | A table holding functions to be all run upon game save and load. Add your own functions if you need to run code then. | <img alt="func{}" src="badges/func-tab-e6d8ff.svg" height="18" align="texttop"> | -
-| [<code>regPersistentData(varname <img alt="str" src="badges/str-ececec-16.svg" height="16" align="texttop">)</code>](#addPersistentKey) | Register a variable to be persistent over saving and loading (otherwise the value is lost). | - | -
-| [`setPersist`](#setPersist) | Retrieves persistent data from `Opts` with [`setTable`](#setTable). | <img alt="tab" src="badges/tab-cfe2ff.svg" height="18" align="texttop"> | -
-| [<code>setPref(path <img alt="str" src="badges/str-ececec-16.svg" height="16" align="texttop"> <img alt="tab" src="badges/tab-cfe2ff-16.svg" height="16" align="texttop">, value <img alt="any" src="badges/any-ececec-16.svg" height="16" align="texttop">)</code>](#prefsRTF) | Sets a preference with the specified path (either e.g. "opts.players.white", or {"opt", "players", "white"}). For built-in functions the first level is the function name, the second the key. For your own purpose use a unique first level key. To **delete** a preference specify the value as `nil`.
-| [<code>setTable(tgt <img alt="any{}" src="badges/any-tab-ececec-16.svg" height="16" align="texttop">, src <img alt="any" src="badges/any-ececec-16.svg" height="16" align="texttop"> <img alt="any{}" src="badges/any-tab-ececec-16.svg" height="16" align="texttop">, keys <img alt="str{}" src="badges/str-tab-ececec-16.svg" height="16" align="texttop">, insert <img alt="bool" src="badges/bool-ececec-16.svg" height="16" align="texttop"> <img alt="num" src="badges/num-ececec-16.svg" height="16" align="texttop">)</code>](#setTable) | Sets a value into a key-value table regardless on which nested level with different options how the value(s) are joined with existing values for flat lists. | <img alt="tab" src="badges/tab-cfe2ff.svg" height="18" align="texttop"> | -
+| [`getPersist`](#getPersist) | Retrieves persistent data from `PersistentData` with [`getTable`](#getTable). | <img alt="tab" src="badges/tab-cfe2ff.svg" height="18" align="texttop">        | -
+| [<code>getPref(path <img alt="str" src="badges/str-ececec-14.svg" height="14" align="texttop"> <img alt="tab" src="badges/tab-cfe2ff-14.svg" height="14" align="texttop">)</code>](#prefsRTF) | Gets a preference with the specified path (either e.g. "opts.players.white", or {"opt", "players", "white"}).
+| [`getTable`](#getTable) | This function gets a value of a key-value table regardless on which nested level. This is an alternative to a\[k1]\[k2], or a.k1.k2, but avoids an error if any nest key is nil. | <img alt="tab" src="badges/tab-cfe2ff.svg" height="18" align="texttop">        | -
+| [<code>onSaveLoadFuncsRTF={order={persistent=0}, persistent=func(event <img alt="str" src="badges/str-ececec-14.svg" height="14" align="texttop">)}</code>](#onSaveLoadFuncsRTF) | A table holding functions to be all run upon game save and load. Add your own functions if you need to run code then. | <img alt="func{}" src="badges/func-tab-e6d8ff.svg" height="18" align="texttop">              | -
+| [<code>regPersistentData(varname <img alt="str" src="badges/str-ececec-14.svg" height="14" align="texttop">)</code>](#addPersistentKey) | Register a variable to be persistent over saving and loading (otherwise the value is lost). | - | -
+| [`setPersist`](#setPersist) | Retrieves persistent data from `Opts` with [`setTable`](#setTable). | <img alt="tab" src="badges/tab-cfe2ff.svg" height="18" align="texttop">        | -
+| [<code>setPref(path <img alt="str" src="badges/str-ececec-14.svg" height="14" align="texttop"> <img alt="tab" src="badges/tab-cfe2ff-14.svg" height="14" align="texttop">, value <img alt="any" src="badges/any-ececec-14.svg" height="14" align="texttop">)</code>](#prefsRTF) | Sets a preference with the specified path (either e.g. "opts.players.white", or {"opt", "players", "white"}). For built-in functions the first level is the function name, the second the key. For your own purpose use a unique first level key. To **delete** a preference specify the value as `nil`.
+| [<code>setTable(tgt <img alt="any{}" src="badges/any-tab-ececec-14.svg" height="14" align="texttop">, src <img alt="any" src="badges/any-ececec-14.svg" height="14" align="texttop"> <img alt="any{}" src="badges/any-tab-ececec-14.svg" height="14" align="texttop">, keys <img alt="str{}" src="badges/str-tab-ececec-14.svg" height="14" align="texttop">, insert <img alt="bool" src="badges/bool-ececec-14.svg" height="14" align="texttop"> <img alt="num" src="badges/num-ececec-14.svg" height="14" align="texttop">)</code>](#setTable) | Sets a value into a key-value table regardless on which nested level with different options how the value(s) are joined with existing values for flat lists. | <img alt="tab" src="badges/tab-cfe2ff.svg" height="18" align="texttop">        | -
 
 ### onSaveLoadFuncsRTF<a name="onSaveLoadFuncsRTF"></a>
 
@@ -163,7 +163,7 @@ Examples are grouped with the number of the insert mode. Examples with the same 
 
 | Function | Description | Return | prefsRTF
 |---|---|---|---|
-| [<code>argsRTF(params <img alt="tab" src="badges/tab-cfe2ff-16.svg" height="16" align="texttop">, specs <img alt="tab" src="badges/tab-cfe2ff-16.svg" height="16" align="texttop">, noset <img alt="bool" src="badges/bool-ececec-16.svg" height="16" align="texttop"> <img alt="tab" src="badges/tab-cfe2ff-16.svg" height="16" align="texttop">, name <img alt="str" src="badges/str-ececec-16.svg" height="16" align="texttop">)</code>](#argsRTF) | A helper function used by most functions to normalize the given parameters as table with honoring `prefsRTF`. | <img alt="tab" src="badges/tab-cfe2ff.svg" height="18" align="texttop"> | -
+| [<code>argsRTF(params <img alt="tab" src="badges/tab-cfe2ff-14.svg" height="14" align="texttop">, specs <img alt="tab" src="badges/tab-cfe2ff-14.svg" height="14" align="texttop">, noset <img alt="bool" src="badges/bool-ececec-14.svg" height="14" align="texttop"> <img alt="tab" src="badges/tab-cfe2ff-14.svg" height="14" align="texttop">, name <img alt="str" src="badges/str-ececec-14.svg" height="14" align="texttop">)</code>](#argsRTF) | A helper function used by most functions to normalize the given parameters as table with honoring `prefsRTF`. | <img alt="tab" src="badges/tab-cfe2ff.svg" height="18" align="texttop">        | -
 | `onLoad` | This function is <a href="https://api.tabletopsimulator.com/events/#onload">called by TTS automatically</a>. It runs all `onSaveLoadFuncsRTF` with the parameter "load". | - | -
 | `onSave` | This function is <a href="https://api.tabletopsimulator.com/events/#onsave">called by TTS automatically</a>. It runs all `onSaveLoadFuncsRTF` with the parameter "save". The return value of `persistent` is the hardcoded return value for `onSave`. | - | -
 | [`onSaveLoadFuncsRTF.persistent`](#PersistentDataRTF) | Saves and loads the whole table `PersistentDataRTF` JSON encoded. | - | -
@@ -217,7 +217,7 @@ The table `PersistentDataRTF` is provided by default to store persistent data. I
 
 ##### Parameters
 
-* **<code>varname <img alt="str" src="badges/str-ececec-16.svg" height="16" align="texttop"></code>**: The name of the variable to be stored persistently.
+* **<code>varname <img alt="str" src="badges/str-ececec-14.svg" height="14" align="texttop"></code>**: The name of the variable to be stored persistently.
 
 ##### Example
 

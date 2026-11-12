@@ -10,6 +10,6 @@ The following modules are included:
 
 | Module | Purpose
 |---|---|
-| <a href="./core"><img alt="core" src="https://img.shields.io/badge/module-core-d4a017?style=flat-square"></a> | Basic functions used by all other modules, e.g. `...`
-| <a href="./statemachine"><img alt="statemachine" src="https://img.shields.io/badge/module-statemachine-d4a017?style=flat-square"></a> | Enables to run smaller code packages (states) and wait between each of them until the players trigger the next. Typical examples are interactive setup procedures (table is prepared, a dialog is shown, further things are prepared depending on the dialog choices), or different phases within a player turn.
+| <a href="./core"><img alt="core" src="badges/core-ececec-m.svg" height="18" align="texttop"></a> | Basic functions used by all other modules, e.g. `...`
+| <a href="./statemachine"><img alt="statemachine" src="badges/statemachine-ececec-m.svg" height="18" align="texttop"></a> | Enables to run smaller code packages (states) and wait between each of them until the players trigger the next. Typical examples are interactive setup procedures (table is prepared, a dialog is shown, further things are prepared depending on the dialog choices), or different phases within a player turn.
 | [**dialog**](dialog) | The basic function is to automatically collect the dialog choices in a table. I also allows for more graphical dialogs, i.e. replacing a checkbox, radio buttons, multi-state buttons with images in a quite easy way. Furthermore it is possible to create dynamically generated dialogs where parts of are hidden depending on other selections.

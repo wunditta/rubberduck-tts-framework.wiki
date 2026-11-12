@@ -33,7 +33,7 @@ sm.flowpresets = {
 
 | Variable | Description |     Type    
 |---|---|---|
-| [`FlowSM`](#defaultflow) | A table of strings or tables, specifying the default order of the states | \[(str/func){}]
+| [`FlowSM`](#defaultflow) | A table of strings or tables, specifying the default order of the states | \[(str{}/func){}]
 | [`FuncsSM`](#FuncsSM) | A table of state functions, one for each state: `FuncsSM.setup = function(ctx) … end`. | <img alt="func{}" src="badges/func-tab-E07551.svg" height="18" align="texttop">
 | [`TextsSM`](#TextsSM) | A table with a subtables with texts to be shown before and after each state | <img alt="tab{}" src="badges/tab-tab-c1c1c1.svg" height="18" align="texttop">
 

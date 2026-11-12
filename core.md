@@ -8,7 +8,7 @@ This is a module of the "Rubberduck TTS Framework" with basic functions, so all 
 
 ## Member Variables
 
-| Variable | Description |     Type    
+| Variable | Description |    Type   
 |---|---|---|
 | [`boardsRTF={}`](#Places) | A table of base objects for placesRTF, mostly boardsRTF or mats with snap points. Those may have multiple states. | <img alt="tab" src="badges/tab-c1c1c1.svg" height="18" align="texttop">
 | [`onSaveLoadFuncsRTF={}`](#onSaveLoadFuncsRTF) | A table holding functions to be all run upon game save and load. | <img alt="func{}" src="badges/func-tab-E07551.svg" height="18" align="texttop">
@@ -31,7 +31,7 @@ setPref("getSnapPos.relative", true)
 
 ## Function Summary
 
-| Function | Description |   Return   | prefsRTF
+| Function | Description |  Return  | prefsRTF
 |---|---|---|---|
 | [`getPersist`](#getPersist) | Retrieves persistent data from `PersistentData` with [`getTable`](#getTable). | <img alt="tab" src="badges/tab-c1c1c1.svg" height="18" align="texttop"> | -
 | [<code>getPref(path <img alt="str" src="badges/str-acc39b-14.svg" height="14" align="texttop"><img alt="tab" src="badges/tab-c1c1c1-14.svg" height="14" align="texttop">)</code>](#prefsRTF) | Gets a preference with the specified path (either e.g. "opts.players.white", or {"opt", "players", "white"}).

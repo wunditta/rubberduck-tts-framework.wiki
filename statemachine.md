@@ -30,7 +30,7 @@ sm.flowpresets = {
 
 ## Member Variables
 
-| Variable | Description |       Type      
+| Variable | Description |      Type     
 |---|---|---|
 | [`FlowSM`](#defaultflow) | A table of strings or tables, specifying the default order of the states | <img alt="str/tab{}" src="badges/str-tab-tab-c1c1c1.svg" height="18" align="texttop">
 | [`FuncsSM`](#FuncsSM) | A table of state functions, one for each state: `FuncsSM.setup = function(ctx) … end`. | <img alt="func{}" src="badges/func-tab-E07551.svg" height="18" align="texttop">
@@ -263,7 +263,7 @@ FuncsSM = {
 
 ## Member Variables
 
-| Variable | Description |  Type 
+| Variable | Description | Type
 |---|---|---|
 | `lockedSM` | Is true if the SM is running, otherwise false (is used for `isRunningSM`). | <img alt="bool" src="badges/bool-be9fad.svg" height="18" align="texttop">
 | `persistSM` | A **persistent** [(see module **core**)](core#PersistentDataRTF) table to store data for the SM. | <img alt="tab" src="badges/tab-c1c1c1.svg" height="18" align="texttop">

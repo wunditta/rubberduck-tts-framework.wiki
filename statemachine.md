@@ -2,9 +2,9 @@
 
 The state machine (SM) is a generic flow control framework and is most usefule in cases where player inputs (e.g. dialogs) and scripted object manipulation intervene, which is typical for a setup procedure. The SM is implemented as a table of state functions (`FuncsSM`, one function per state) and a default order (see `FlowSM`). A state does its work, then either the next state in the default order runs, or the state defines a different state to run next. In addition the trigger for the next state can be defined, i.e. immediately, waiting for a trigger (e.g. pushing a button, hotkey, dialog button), etc.
 
-This and many other modules are designed to allow addons to be loaded into the game (e.g. additional card decks or a whole new expansion). Addons can have their own code and can integrate into the core code without the need to change it (e.g. new states for the SM, additional steps in a setup procedure, or even a completely different setup procedure). For more info see [**`addons`**](addons).
+This and many other modules are designed to allow addons to be loaded into the game (e.g. additional card decks or a whole new expansion). Addons can have their own code and can integrate into the core code without the need to change it (e.g. new states for the SM, additional steps in a setup procedure, or even a completely different setup procedure). For more info see <a href="./addons"><img alt="addons" src="https://img.shields.io/badge/module-addons-d4a017?style=flat-square"></a>.
 
-This is a module of the "Rubberduck TTS Framework" and depends on these other modules: \[\[core]]
+This is a module of the "Rubberduck TTS Framework" and depends on these other modules: <a href="./core"><img alt="core" src="https://img.shields.io/badge/module-core-d4a017?style=flat-square"></a>
 
 ## Preferences
 
@@ -33,15 +33,15 @@ sm.flowpresets = {
 
 | Variable | Description | Type
 |---|---|---|
-| [`FlowSM`](#defaultflow) | A table of strings or tables, specifying the default order of the states | \[{string/func}]
-| [`FuncsSM`](#FuncsSM) | A table of state functions, one for each state: `FuncsSM.setup = function(ctx) … end`. | \[{func}]
-| [`TextsSM`](#TextsSM) | A table with a subtables with texts to be shown before and after each state | \[{tab}]
+| [`FlowSM`](#defaultflow) | A table of strings or tables, specifying the default order of the states | <img alt="str" src="https://img.shields.io/badge/-str-9e9e9e?style=flat-square"><img alt="func{}" src="https://img.shields.io/badge/-func%7B%7D-8250df?style=flat-square">
+| [`FuncsSM`](#FuncsSM) | A table of state functions, one for each state: `FuncsSM.setup = function(ctx) … end`. | <img alt="func{}" src="https://img.shields.io/badge/-func%7B%7D-8250df?style=flat-square">
+| [`TextsSM`](#TextsSM) | A table with a subtables with texts to be shown before and after each state | <img alt="tab{}" src="https://img.shields.io/badge/-tab%7B%7D-1f6feb?style=flat-square">
 
 ### FuncsSM<a name="FuncsSM"></a>
 
 The table holding all state functions, i.e. when the SM is triggered the function with the name equal to the **current state** is called. The "ids" in the default flow defined in `FlowSM` must also reference to the same names.
 
-* Function definition: `FuncsSM.<name> = function(stateinfo [tab]) ... return "preset" end`
+* Function definition: <code>FuncsSM.\<name> = function(stateinfo <img alt="tab" src="https://img.shields.io/badge/-tab-1f6feb?style=flat-square">) ... return "preset" end</code>
 * States are run inside a coroutine, thus they run in parallel to the rest of the code.
 * A state must not call `runSM` itself, if the next state should be started immediately use `setFlowSM{restart=true}`.
 
@@ -89,20 +89,20 @@ TextsSM = {
 | Function | Description | Return | prefsRTF
 |---|---|---|---|
 | [`addExceptionSM(!!!!!!!!!)`](#addExceptionSM) | Registers an exception (notification, warning, or error) which can display a dialog and may also define how the SM will advance. Also see [Exceptions](#Exceptions). | - | -
-| [`getExceptionSM()`](#getExceptionSM) | Returns 1) the history (exceptions) as table of sub-tables (one for each exception: `{type=, description=, severity=, special=}`), and 2) the highest severity rating of all exceptions. | \[{tab}], \[num] | -
+| [`getExceptionSM()`](#getExceptionSM) | Returns 1) the history (exceptions) as table of sub-tables (one for each exception: `{type=, description=, severity=, special=}`), and 2) the highest severity rating of all exceptions. | <img alt="tab{}" src="https://img.shields.io/badge/-tab%7B%7D-1f6feb?style=flat-square">, <img alt="num" src="https://img.shields.io/badge/-num-9e9e9e?style=flat-square"> | -
 | [`getFlagSM()`](#flags) |
-| `getFlowIndexSM(state=current state [str])` | Returns the index number of the specified (or current) state within `FlowSM`.<br>\* `false`: If not found<br>\* `0`: SM never run<br>\* `-1`: SM finished | \[num] | -
-| `getFlowNameSM(stateindex=current state [num])` | Returns the id (name) of the specified (or current) state within `FlowSM`.<br>\* `false`: If index is out of bounds<br>\* `""`: if SM never run or is finished | \[str] | -
-| [`getStateSM()`](#flowcontrol) | Returns 1) the "current state" (string) and 2) a table with all [`state parameters`](#stateinfo) `{prev, state, next, advance, restart, onload}`. | \[str], \[tab] | -
+| <code>getFlowIndexSM(state=current state <img alt="str" src="https://img.shields.io/badge/-str-9e9e9e?style=flat-square">)</code> | Returns the index number of the specified (or current) state within `FlowSM`.<br>\* `false`: If not found<br>\* `0`: SM never run<br>\* `-1`: SM finished | <img alt="num" src="https://img.shields.io/badge/-num-9e9e9e?style=flat-square"> | -
+| <code>getFlowNameSM(stateindex=current state <img alt="num" src="https://img.shields.io/badge/-num-9e9e9e?style=flat-square">)</code> | Returns the id (name) of the specified (or current) state within `FlowSM`.<br>\* `false`: If index is out of bounds<br>\* `""`: if SM never run or is finished | <img alt="str" src="https://img.shields.io/badge/-str-9e9e9e?style=flat-square"> | -
+| [`getStateSM()`](#flowcontrol) | Returns 1) the "current state" (string) and 2) a table with all [`state parameters`](#stateinfo) `{prev, state, next, advance, restart, onload}`. | <img alt="str" src="https://img.shields.io/badge/-str-9e9e9e?style=flat-square">, <img alt="tab" src="https://img.shields.io/badge/-tab-1f6feb?style=flat-square"> | -
 | `isLockedSM()` | Returns `true` if the SM is currently locked, i.e. `smRun` will do nothing. Usually this is while the SM is running (main exceptions are dialogs).
-| `isOrAfterFlowSM(state [str])` | Returns `true` if current state is equal to or past the specified state within `FlowSM`, `false` if it is before. Returns `nil` if either the current or the specified states are not found in `FlowSM`. | \[bool] | -
-| `isRunningSM()` | Returns `true` if a state is currently running, false if in sleep mode. | \[bool] | -
-| `isFinishedSM()` | Returns `true` if the last state has run (SM is permanently inactive). | \[bool] | -
+| <code>isOrAfterFlowSM(state <img alt="str" src="https://img.shields.io/badge/-str-9e9e9e?style=flat-square">)</code> | Returns `true` if current state is equal to or past the specified state within `FlowSM`, `false` if it is before. Returns `nil` if either the current or the specified states are not found in `FlowSM`. | <img alt="bool" src="https://img.shields.io/badge/-bool-9e9e9e?style=flat-square"> | -
+| `isRunningSM()` | Returns `true` if a state is currently running, false if in sleep mode. | <img alt="bool" src="https://img.shields.io/badge/-bool-9e9e9e?style=flat-square"> | -
+| `isFinishedSM()` | Returns `true` if the last state has run (SM is permanently inactive). | <img alt="bool" src="https://img.shields.io/badge/-bool-9e9e9e?style=flat-square"> | -
 | `lockSM()` | If used while a state is running it serves as a flag to keep the SM locked after the state has finished (e.g. for dialogs). If used while in sleep mode the SM is locked, so a new state cannot be started. | - | -
 | [`setFlagSM()`](#flags) |
-| [`setFlowSM(next [str], advance [bool], restart [bool/num], onload [bool])`](#stateinfo) | This is the only way you should use to set the next state or to control the flow (except for return value of `FuncsSM` function). Any specified parameter (not nil) will override any default values (e.g. `FlowSM`) when the next state is determined (forced behavior). | - | -
-| [`runSM(speed [num])`](#flowcontrol) | Runs the current state's function (`FuncsSM`) in a coroutine. This is the only way to start the SM. The state is only run, if no other state is currently running. After the state has finished the next state may be called immediately depending on `speed`. | - | -
-| `unlockSM()` | Unlocks the SM so a new state can be started. Note: Only use this if no state is running, otherwise this will be ignored. Returns `true` if the lock was successful, otherwise `false`. | \[bool] | -
+| [<code>setFlowSM(next <img alt="str" src="https://img.shields.io/badge/-str-9e9e9e?style=flat-square">, advance <img alt="bool" src="https://img.shields.io/badge/-bool-9e9e9e?style=flat-square">, restart <img alt="bool" src="https://img.shields.io/badge/-bool-9e9e9e?style=flat-square"><img alt="num" src="https://img.shields.io/badge/-num-9e9e9e?style=flat-square">, onload <img alt="bool" src="https://img.shields.io/badge/-bool-9e9e9e?style=flat-square">)</code>](#stateinfo) | This is the only way you should use to set the next state or to control the flow (except for return value of `FuncsSM` function). Any specified parameter (not nil) will override any default values (e.g. `FlowSM`) when the next state is determined (forced behavior). | - | -
+| [<code>runSM(speed <img alt="num" src="https://img.shields.io/badge/-num-9e9e9e?style=flat-square">)</code>](#flowcontrol) | Runs the current state's function (`FuncsSM`) in a coroutine. This is the only way to start the SM. The state is only run, if no other state is currently running. After the state has finished the next state may be called immediately depending on `speed`. | - | -
+| `unlockSM()` | Unlocks the SM so a new state can be started. Note: Only use this if no state is running, otherwise this will be ignored. Returns `true` if the lock was successful, otherwise `false`. | <img alt="bool" src="https://img.shields.io/badge/-bool-9e9e9e?style=flat-square"> | -
 
 ## Function Details
 
@@ -133,17 +133,17 @@ This should work like todays addUIStateException. Description can mostly taken f
 
 The following parameters are central for the SM and hold the state info and info how the SM should advance.
 
-* **`prev`** \[string]: The id (name) of the previously run state (may not follow the order in `FlowSM`).
-* **`state`** \[string]: The id (name) of the current state.
-* **`next`** \[str/num/bool]: Specifies the next state to run:
-  * "id" \[str]: The id/name of the state, i.e. the name of a `FuncsSM` function.
-  * `false` \[bool]: Will return to the previously run state (which not neceassarily is the one before in `FlowSM`).
-  * `-1/0/1+` \[num]: A positive number will set the corresponding state in `FlowSM`; 0 resets the SM (as if never ran); -1 finishes the SM (no state function will be called by `runSM`).
-* **`advance=true`** \[bool]: After finishing the current state the SM should advance to the next state (true), or keep the current otherwise.
+* **`prev`** <img alt="str" src="https://img.shields.io/badge/-str-9e9e9e?style=flat-square">: The id (name) of the previously run state (may not follow the order in `FlowSM`).
+* **`state`** <img alt="str" src="https://img.shields.io/badge/-str-9e9e9e?style=flat-square">: The id (name) of the current state.
+* **`next`** <img alt="str" src="https://img.shields.io/badge/-str-9e9e9e?style=flat-square"><img alt="num" src="https://img.shields.io/badge/-num-9e9e9e?style=flat-square"><img alt="bool" src="https://img.shields.io/badge/-bool-9e9e9e?style=flat-square">: Specifies the next state to run:
+  * "id" <img alt="str" src="https://img.shields.io/badge/-str-9e9e9e?style=flat-square">: The id/name of the state, i.e. the name of a `FuncsSM` function.
+  * `false` <img alt="bool" src="https://img.shields.io/badge/-bool-9e9e9e?style=flat-square">: Will return to the previously run state (which not neceassarily is the one before in `FlowSM`).
+  * `-1/0/1+` <img alt="num" src="https://img.shields.io/badge/-num-9e9e9e?style=flat-square">: A positive number will set the corresponding state in `FlowSM`; 0 resets the SM (as if never ran); -1 finishes the SM (no state function will be called by `runSM`).
+* **`advance=true`** <img alt="bool" src="https://img.shields.io/badge/-bool-9e9e9e?style=flat-square">: After finishing the current state the SM should advance to the next state (true), or keep the current otherwise.
 * **`restart=false`** \[bool/num}: This defines if the SM should be run again after this state has finished, i.e. after the next state was set the machine is started and will run the next state immediately
-  * `true/false` \[bool]: True will always continue, false will wait (default).
-  * `1+` \[num]: The SM will be started automatically if the current speed is ≥ n, i.e. n is the **minimum** number `flowspeedSM` has to be to restart the SM automatically (in other words: the higher n is, the higher the speed needs to be to run it automatically). (Note: `0` would behave the same way as `true`.)
-* **`onload=false`** \[bool]: After a game load the machine continues with the current state. Default is false: after a load the machine waits for a trigger.
+  * `true/false` <img alt="bool" src="https://img.shields.io/badge/-bool-9e9e9e?style=flat-square">: True will always continue, false will wait (default).
+  * `1+` <img alt="num" src="https://img.shields.io/badge/-num-9e9e9e?style=flat-square">: The SM will be started automatically if the current speed is ≥ n, i.e. n is the **minimum** number `flowspeedSM` has to be to restart the SM automatically (in other words: the higher n is, the higher the speed needs to be to run it automatically). (Note: `0` would behave the same way as `true`.)
+* **`onload=false`** <img alt="bool" src="https://img.shields.io/badge/-bool-9e9e9e?style=flat-square">: After a game load the machine continues with the current state. Default is false: after a load the machine waits for a trigger.
 
 | SM Status | State Info | Example
 |---|---|---|
@@ -264,9 +264,9 @@ FuncsSM = {
 
 | Variable | Description | Type
 |---|---|---|
-| `lockedSM` | Is true if the SM is running, otherwise false (is used for `isRunningSM`). | \[bool]
-| `persistSM` | A **persistent** [(see module **core**)](core#PersistentDataRTF) table to store data for the SM. | \[tab]
-| [`persistSM.state = {prev, state, next, advance, restart, onload}`](#persistSM.state) | All info for the current state. | \[tab]
+| `lockedSM` | Is true if the SM is running, otherwise false (is used for `isRunningSM`). | <img alt="bool" src="https://img.shields.io/badge/-bool-9e9e9e?style=flat-square">
+| `persistSM` | A **persistent** [(see module **core**)](core#PersistentDataRTF) table to store data for the SM. | <img alt="tab" src="https://img.shields.io/badge/-tab-1f6feb?style=flat-square">
+| [`persistSM.state = {prev, state, next, advance, restart, onload}`](#persistSM.state) | All info for the current state. | <img alt="tab" src="https://img.shields.io/badge/-tab-1f6feb?style=flat-square">
 
 ### persistSM.state<a name="persistSM.state"></a>
 
@@ -274,8 +274,8 @@ FuncsSM = {
 
 | Function | Description | Return | prefsRTF
 |---|---|---|---|
-| `advanceStateSM(speed [num])` | The code actually determining the next state (and may also call runSM() if restart~=false). It needs to be a separate function as it is called by runSM() after a state is finished and by a dialog when pressing OK. | - | -
-| `onSaveLoadFuncsRTF.statemachine(event [str])` | Runs the the SM if the current state has `onload=true` (the function has `onSaveLoadFuncsRTF.order.statemachine = 190`). | - | -
+| <code>advanceStateSM(speed <img alt="num" src="https://img.shields.io/badge/-num-9e9e9e?style=flat-square">)</code> | The code actually determining the next state (and may also call runSM() if restart~=false). It needs to be a separate function as it is called by runSM() after a state is finished and by a dialog when pressing OK. | - | -
+| <code>onSaveLoadFuncsRTF.statemachine(event <img alt="str" src="https://img.shields.io/badge/-str-9e9e9e?style=flat-square">)</code> | Runs the the SM if the current state has `onload=true` (the function has `onSaveLoadFuncsRTF.order.statemachine = 190`). | - | -
 
 ## Functions
 
@@ -284,8 +284,8 @@ FuncsSM = {
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!
 Advances to the next state. This should only be called by runSM after a state has finished.
 
-* **`advance=true`** \[bool]: If true the current (pending) state is set to `next` or to the next state as defined in `FlowSM`. If this does not resolve to a valid state (i.e. a corresponding function in `FuncsSM` is present, or it exists in `FlowSM`) the state is set to empty and the SM will not run.
-* **`next`** \[str]: If advance is true and next specifies a valid state (checked like above) it is set as current
+* **`advance=true`** <img alt="bool" src="https://img.shields.io/badge/-bool-9e9e9e?style=flat-square">: If true the current (pending) state is set to `next` or to the next state as defined in `FlowSM`. If this does not resolve to a valid state (i.e. a corresponding function in `FuncsSM` is present, or it exists in `FlowSM`) the state is set to empty and the SM will not run.
+* **`next`** <img alt="str" src="https://img.shields.io/badge/-str-9e9e9e?style=flat-square">: If advance is true and next specifies a valid state (checked like above) it is set as current
 
 # Overhaul
 

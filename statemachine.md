@@ -44,9 +44,11 @@ The table holding all state functions, i.e. when the SM is triggered the functio
 * A state must not call `runSM` itself, if the next state should be started immediately use `setFlowSM{restart=true}`.
 
 **Parameters**
+
 Parameter given to each function: For convenience a table `{prev=, state=, speed=}` is provided (info taken from `getStateSM` (second return) and the speed parameter from `runSM`.
 
 **Return**
+
 For convenience the flow can be defined with a [`flowpreset`](#sm.flowpresets) as return value (instead of using `setFlowSM`). Also see [`Flow Control`](#flowcontrol).
 
 **Example**

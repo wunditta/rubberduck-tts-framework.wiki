@@ -85,7 +85,7 @@ TextsSM = {
 
 ## Function Summary
 
-| Function | Description | Ret urn | prefsRTF
+| Function | Description | Ret&nbsp;urn | prefsRTF
 |---|---|---|---|
 | [`addExceptionSM(!!!!!!!!!)`](#addExceptionSM) | Registers an exception (notification, warning, or error) which can display a dialog and may also define how the SM will advance. Also see [Exceptions](#Exceptions). | - | -
 | [`getExceptionSM()`](#getExceptionSM) | Returns 1) the history (exceptions) as table of sub-tables (one for each exception: `{type=, description=, severity=, special=}`), and 2) the highest severity rating of all exceptions. | 1)&nbsp;<img alt="tab{}" src="badges/tab-tab-c1c1c1.svg" height="14" align="absmiddle"><br>2)&nbsp;<img alt="num" src="badges/num-DDA6A1.svg" height="14" align="absmiddle"> | -

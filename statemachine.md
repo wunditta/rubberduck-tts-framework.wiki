@@ -8,7 +8,9 @@ This is a module of the "Rubberduck TTS Framework" and depends on these other mo
 
 ## Preferences
 
-Use `setPref` and `getPref` (see [`core`](core#prefsRTF)) to set and retrieve the preferences.
+Use `setPref` and `getPref` (see [`core`](core#prefsRTF)) to set and retrieve the preferences `[`core`](core.md#prefsRTF)`.
+
+asdjfksadfjlsdf <img alt="str" src="badges/str-BDCFAF.svg" height="14" align="absmiddle"> and <img alt="str{}" src="badges/str-tab-BDCFAF.svg" height="14" align="absmiddle"> and <code><img alt="str" src="badges/str-BDCFAF.svg" height="14" align="absmiddle"> and <img alt="str{}" src="badges/str-tab-BDCFAF.svg" height="14" align="absmiddle"></code>.
 
 | Path | Description
 |---|---|

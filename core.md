@@ -8,7 +8,7 @@ This is a module of the "Rubberduck TTS Framework" with basic functions, so all 
 
 ## Member Variables
 
-| Variable | Description |  Type 
+| Variable | Description |   Type  
 |---|---|---|
 | [`boardsRTF={}`](#Places) | A table of base objects for placesRTF, mostly boardsRTF or mats with snap points. Those may have multiple states. | <img alt="tab" src="badges/tab-c1c1c1.svg" height="14" align="absmiddle">
 | [`onSaveLoadFuncsRTF={}`](#onSaveLoadFuncsRTF) | A table holding functions to be all run upon game save and load. | <img alt="func{}" src="badges/func-tab-E07551.svg" height="14" align="absmiddle">

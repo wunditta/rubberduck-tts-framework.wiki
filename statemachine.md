@@ -30,7 +30,7 @@ sm.flowpresets = {
 
 ## Member Variables
 
-| Variable | Description |    Type   
+| Variable | Description |     Type    
 |---|---|---|
 | [`FlowSM`](#defaultflow) | A table of strings or tables, specifying the default order of the states | <img alt="str/tab{}" src="badges/str-tab-tab-c1c1c1.svg" height="14" align="absmiddle">
 | [`FuncsSM`](#FuncsSM) | A table of state functions, one for each state: `FuncsSM.setup = function(ctx) … end`. | <img alt="func{}" src="badges/func-tab-E07551.svg" height="14" align="absmiddle">
@@ -85,10 +85,10 @@ TextsSM = {
 
 ## Function Summary
 
-| Function | Description | Ret&nbsp;urn | prefsRTF
+| Function | Description | Return | prefsRTF
 |---|---|---|---|
 | [`addExceptionSM(!!!!!!!!!)`](#addExceptionSM) | Registers an exception (notification, warning, or error) which can display a dialog and may also define how the SM will advance. Also see [Exceptions](#Exceptions). | - | -
-| [`getExceptionSM()`](#getExceptionSM) | Returns 1) the history (exceptions) as table of sub-tables (one for each exception: `{type=, description=, severity=, special=}`), and 2) the highest severity rating of all exceptions. | 1)&nbsp;<img alt="tab{}" src="badges/tab-tab-c1c1c1.svg" height="14" align="absmiddle"><br>2)&nbsp;<img alt="num" src="badges/num-DDA6A1.svg" height="14" align="absmiddle">&nbsp; | -
+| [`getExceptionSM()`](#getExceptionSM) | Returns 1) the history (exceptions) as table of sub-tables (one for each exception: `{type=, description=, severity=, special=}`), and 2) the highest severity rating of all exceptions. | 1) <img alt="tab{}" src="badges/tab-tab-c1c1c1.svg" height="14" align="absmiddle"><br>2) <img alt="num" src="badges/num-DDA6A1.svg" height="14" align="absmiddle"> | -
 | [`getFlagSM()`](#flags) |
 | <code>getFlowIndexSM(state=current state <img alt="str" src="badges/str-BDCFAF.svg" height="14" align="absmiddle">)</code> | Returns the index number of the specified (or current) state within `FlowSM`.<br>\* `false`: If not found<br>\* `0`: SM never run<br>\* `-1`: SM finished | <img alt="num" src="badges/num-DDA6A1.svg" height="14" align="absmiddle"> | -
 | <code>getFlowNameSM(stateindex=current state <img alt="num" src="badges/num-DDA6A1.svg" height="14" align="absmiddle">)</code> | Returns the id (name) of the specified (or current) state within `FlowSM`.<br>\* `false`: If index is out of bounds<br>\* `""`: if SM never run or is finished | <img alt="str" src="badges/str-BDCFAF.svg" height="14" align="absmiddle"> | -

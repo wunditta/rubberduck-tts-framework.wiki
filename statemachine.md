@@ -37,23 +37,19 @@ sm.flowpresets = {
 | [`TextsSM`](#TextsSM) | A table with a subtables with texts to be shown before and after each state | <img alt="tab{}" src="badges/tab-tab-c1c1c1.svg" height="14" align="absmiddle">
 
 ### FuncsSM<a name="FuncsSM"></a>
-
 The table holding all state functions, i.e. when the SM is triggered the function with the name equal to the **current state** is called. The "ids" in the default flow defined in `FlowSM` must also reference to the same names.
 
 * Function definition: <code>FuncsSM.\<name> = function(stateinfo <img alt="tab" src="badges/tab-c1c1c1.svg" height="14" align="absmiddle">) ... return "preset" end</code>
 * States are run inside a coroutine, thus they run in parallel to the rest of the code.
 * A state must not call `runSM` itself, if the next state should be started immediately use `setFlowSM{restart=true}`.
 
-#### Parameters
-
+**Parameters**
 Parameter given to each function: For convenience a table `{prev=, state=, speed=}` is provided (info taken from `getStateSM` (second return) and the speed parameter from `runSM`.
 
-#### Return
-
+**Return**
 For convenience the flow can be defined with a [`flowpreset`](#sm.flowpresets) as return value (instead of using `setFlowSM`). Also see [`Flow Control`](#flowcontrol).
 
-#### Example
-
+**Example**
 ```lua
 FlowSM = {"init", "setup"}
 FuncsSM = {
@@ -68,7 +64,6 @@ FuncsSM = {
 ```
 
 ### TextsSM<a name="TextsSM"></a>
-
 ```lua
 TextsSM = {
     textsObjectSM = "guid",
@@ -84,7 +79,6 @@ TextsSM = {
 ```
 
 ## Function Summary
-
 | Function | Description | Return | prefsRTF
 |---|---|---|---|
 | [`addExceptionSM(!!!!!!!!!)`](#addExceptionSM) | Registers an exception (notification, warning, or error) which can display a dialog and may also define how the SM will advance. Also see [Exceptions](#Exceptions). | - | -
@@ -109,11 +103,11 @@ TextsSM = {
 
 This should work like todays addUIStateException. Description can mostly taken from this.
 
-#### Parameters
+**Parameters**
 
 * **\`\`**:
 
-#### Return
+**Return**
 
 * **\`\`**:
 

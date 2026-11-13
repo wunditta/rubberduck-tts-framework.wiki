@@ -46,7 +46,7 @@ setPref("getSnapPos.relative", true)
 
 Upon game save and load (TTS functions `onSave` and `onLoad`) all functions in it are run (e.g. `persistent`, which saves persistent data) in the specified order. This way other modules can add code, which needs to run upon save or load. You can add your own code/function too (without overwriting other functionality).
 
-#### Details
+**Details**
 
 * **`.<function name> = function(event) ... end`**:
 * **`.order.<function name> = order`**: Specifies the order to run the functions. The key is the function name and the value the order.
@@ -55,11 +55,11 @@ Upon game save and load (TTS functions `onSave` and `onLoad`) all functions in i
   * On Save: The functions are executed in **reverse** order from high to low; [`persistent`](#addPersistentKey) is always last (ensuring that persistent data changed by other onSaveLoad functions is also saved).
   * You do not have to specify an order for your functions, they are still run (at the end on load, at the beginning on save).
 
-#### Parameter for each Function
+**Parameter for each Function**
 
 * **`event`**: Each function must accept one string parameter, which is either "load" or "save" to run the specific code each event.
 
-#### Example
+**Example**
 
 ```lua
 onSaveLoadFuncsRTF.myFunction = function(event)
@@ -79,7 +79,7 @@ Sets or joins one or multiple values into a table and returns the final table. T
 * MULTI Assignment: You can assign multiple values to multiple keys (within the same table) at once.
 * AUTOREPEAT: For MULTI assignment you do not have to specify a value for each key, as the last provided value will be repeated until all keys do have a value.
 
-#### Parameters
+**Parameters**
 
 * **`tgt`** <img alt="tab" src="badges/tab-c1c1c1.svg" height="14" align="absmiddle">: The table to be changed (is changed as it is given as reference)
 * **`src`** <img alt="any" src="badges/any-e0e270.svg" height="14" align="absmiddle">: The value to be set into the table. Use value "nil" (with insert=nil) to remove a nested table. Use "{}" to create an empty nested table. The default behavior is that existing keys are replaced with val, new keys are created and val is assigned. This can be changed with "insert"
@@ -100,7 +100,7 @@ Sets or joins one or multiple values into a table and returns the final table. T
   * 6:  Add/Replace, but not if nil (w/o AUTOREPEAT): Like nil (overwrites existing values), but without AUTOREPEAT, i.e. does not update existing items if val is nil (therefore you can update multiple values (MULTI assign), but still avoid to overwrite existing values if new one are not set (=nil)).
   * 7:  Add only (do not overwrite): Like insert=nil, but does not update existing items (AUTOREPEAT is supported, i.e. setTable({a=false}, {true, nil}, {{"a", "b"}}, 7) results in {a=false, b=true})
 
-#### Examples
+**Examples**
 
 Examples are grouped with the number of the insert mode. Examples with the same letter use the same input data, but different modes.
 
@@ -180,7 +180,7 @@ It allows the caller of a function to supply the parameters in differnt ways and
 
 The value of a paramter is determined by: provided value >>> `prefsRTF.<name>.<param-key>` >>> default value in specs >>> `nil`
 
-#### Parameters
+**Parameters**
 
 * **`params`** <img alt="any" src="badges/any-e0e270.svg" height="14" align="absmiddle"> <img alt="tab" src="badges/tab-c1c1c1.svg" height="14" align="absmiddle">: The parameter for the function as single parameter of any type, or as keyless list, or as keyed table.
 * **`specs`** <img alt="tab" src="badges/tab-c1c1c1.svg" height="14" align="absmiddle">: Holds two things:
@@ -189,7 +189,7 @@ The value of a paramter is determined by: provided value >>> `prefsRTF.<name>.<p
 * **`settings=true`** <img alt="bool" src="badges/bool-CBB3BE.svg" height="14" align="absmiddle"> <img alt="tab" src="badges/tab-c1c1c1.svg" height="14" align="absmiddle">: If `false` values in `prefsRTF` are ignored, thus preventing this functionality. Instead of true/false a table can be provided with the keys of the parameters, which are supported (settings for unlisted keys are ignored).
 * **`name`** <img alt="str" src="badges/str-BDCFAF.svg" height="14" align="absmiddle">: The function name to get the values from `prefsRTF`, thus only needs to be set if noset is not `true`. (Note: Unfortunately there is no way to get the name of the current function, so it is necessary to provide it.)
 
-#### Example
+**Example**
 
 ```lua
 setPref{"getSnapPos.offset", {x=2}}
@@ -215,11 +215,11 @@ The table `PersistentDataRTF` is provided by default to store persistent data. I
 
 `PersistentDataRTF` is provided by default. For different purposes (or already existing code) you may want to make other variables also persistent. Use this function to register additional variables, which should be saved and loaded automatically. Some modules (e.g. **dialog**, **statemachine**) also use this with their own permanent variables, so you might want to check not to use one of those.
 
-##### Parameters
+**Parameters**
 
 * **<code>varname <img alt="str" src="badges/str-BDCFAF.svg" height="14" align="absmiddle"></code>**: The name of the variable to be stored persistently.
 
-##### Example
+**Example**
 
 ```lua
 MyOwnPermanent = {}
@@ -229,17 +229,12 @@ regPersistentData("MyOwnPermanent")
 # Overhaul
 
 * getPref/setPref are another wrapper (like the old setData/getData, which will still exist for module dialog, but renamed) and calls get/setTable with "prefsRTF" as first key and insert=4.
-* Can metatable functions be used for setTable and other table helper functions we have?
-
-## Exceptions
-
-Should go into core maybe (would also fit with popups then).
 
 ## Popup dialogs
 
-Popups can be usefule even without big dialogs for which the module dialog is meant for, however it may share a lot of code. So the question is to include this here or in module dialog.
+Popups are part of core (usable without the module dialog, which builds on them).
 
-The idea is basically that of today's UIInfoBox with an added feature. A timed popup can be placed in the center as today. But a rolling variant for multiple popups should be added. The code in "Reference Code" was taken from another TTS mod which implements this functionality. The dialogs are placed in the lower right corner of the screen. Additional popups stack on top of it. After the time (set for each popup) they disappear and the popups above "fall down" to fill the gap. Right now the popups fade in, i.e. slowly move in from the side. But when disappearing they disappear immediatey. If possible they should also fade out, i.e. slowly move to the right out of the screen. The screen side right or left should be configurable.
+The idea is basically that of today's UIInfoBox with an added feature. A timed popup can be placed in the center as today. But a rolling variant for multiple popups should be added. The popups are placed in a lower corner of the screen (side configurable: right or left; this also sets the direction of the slide animations). Additional popups stack on top. Each popup keeps its own panel until its time (set per popup) is over; then this panel slides out to the side and the popups above move down to fill the gap (the move is a jump; TTS does not animate position changes). The panels are created from Lua (`UI.setXmlTable`, once in `onLoad`) and all popups are cleared on load, as the panel state is saved with the game but the timers are not. The code in "Reference Code" was taken from another TTS mod which implements a similar functionality (there, the content is shifted between panels and always the top panel is hidden, which is why it cannot slide out).
 
 ### Reference Code
 

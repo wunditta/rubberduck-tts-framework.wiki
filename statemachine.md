@@ -4,7 +4,7 @@ The state machine (SM) is a generic flow control framework and is most usefule i
 
 This and many other modules are designed to allow addons to be loaded into the game (e.g. additional card decks or a whole new expansion). Addons can have their own code and can integrate into the core code without the need to change it (e.g. new states for the SM, additional steps in a setup procedure, or even a completely different setup procedure). For more info see <a href="./addons"><img alt="addons" src="badges/addons-89790F-m-19.6-s0_1.svg" height="22" align="absmiddle"></a>.
 
-This is a module of the "Rubberduck TTS Framework" and depends on these other modules: <a href="./core"><img alt="core" src="badges/core-666666-m-19.6-s0_1.svg" height="22" align="absmiddle"></a>
+This is a module of the "Rubberduck TTS Framework" and depends on these other modules: <a href="./core"><img alt="core" src="badges/core-666666-m-19.6-s0_1.svg" height="22" align="absmiddle"></a> <a href="./dialog"><img alt="dialog" src="badges/dialog--m-19.6-s0_1.svg" height="22" align="absmiddle"></a>
 
 ## Preferences
 
@@ -37,6 +37,7 @@ sm.flowpresets = {
 | [`TextsSM`](#TextsSM) | A table with a subtables with texts to be shown before and after each state | <img alt="tab{}" src="badges/tab-tab-c1c1c1.svg" height="14" align="absmiddle">
 
 ### FuncsSM<a name="FuncsSM"></a>
+
 The table holding all state functions, i.e. when the SM is triggered the function with the name equal to the **current state** is called. The "ids" in the default flow defined in `FlowSM` must also reference to the same names.
 
 * Function definition: <code>FuncsSM.\<name> = function(stateinfo <img alt="tab" src="badges/tab-c1c1c1.svg" height="14" align="absmiddle">) ... return "preset" end</code>
@@ -48,10 +49,10 @@ The table holding all state functions, i.e. when the SM is triggered the functio
 Parameter given to each function: For convenience a table `{prev=, state=, speed=}` is provided (info taken from `getStateSM` (second return) and the speed parameter from `runSM`.
 
 **Return**
-
 For convenience the flow can be defined with a [`flowpreset`](#sm.flowpresets) as return value (instead of using `setFlowSM`). Also see [`Flow Control`](#flowcontrol).
 
 **Example**
+
 ```lua
 FlowSM = {"init", "setup"}
 FuncsSM = {
@@ -66,6 +67,9 @@ FuncsSM = {
 ```
 
 ### TextsSM<a name="TextsSM"></a>
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
 ```lua
 TextsSM = {
     textsObjectSM = "guid",
@@ -81,10 +85,11 @@ TextsSM = {
 ```
 
 ## Function Summary
+
 | Function | Description | Return | prefsRTF
 |---|---|---|---|
 | [`addExceptionSM(!!!!!!!!!)`](#addExceptionSM) | Registers an exception (notification, warning, or error) which can display a dialog and may also define how the SM will advance. Also see [Exceptions](#Exceptions). | - | -
-| [`getExceptionSM()`](#getExceptionSM) | Returns 1) the history (exceptions) as table of sub-tables (one for each exception: `{type=, description=, severity=, special=}`), and 2) the highest severity rating of all exceptions. | 1) <img alt="tab{}" src="badges/tab-tab-c1c1c1.svg" height="14" align="absmiddle">,<br>2) <img alt="num" src="badges/num-DDA6A1.svg" height="14" align="absmiddle"> | -
+| [`getExceptionSM()`](#getExceptionSM) | Returns 1) the history (exceptions) as table of sub-tables (one for each exception: `{type=, description=, severity=, special=}`), and 2) the highest severity rating of all exceptions. | 1) <img alt="tab{}" src="badges/tab-tab-c1c1c1.svg" height="14" align="absmiddle"><br>2) <img alt="num" src="badges/num-DDA6A1.svg" height="14" align="absmiddle"> | -
 | [`getFlagSM()`](#flags) |
 | <code>getFlowIndexSM(state=current state <img alt="str" src="badges/str-BDCFAF.svg" height="14" align="absmiddle">)</code> | Returns the index number of the specified (or current) state within `FlowSM`.<br>\* `false`: If not found<br>\* `0`: SM never run<br>\* `-1`: SM finished | <img alt="num" src="badges/num-DDA6A1.svg" height="14" align="absmiddle"> | -
 | <code>getFlowNameSM(stateindex=current state <img alt="num" src="badges/num-DDA6A1.svg" height="14" align="absmiddle">)</code> | Returns the id (name) of the specified (or current) state within `FlowSM`.<br>\* `false`: If index is out of bounds<br>\* `""`: if SM never run or is finished | <img alt="str" src="badges/str-BDCFAF.svg" height="14" align="absmiddle"> | -
@@ -166,7 +171,7 @@ The following parameters are central for the SM and hold the state info and info
       * or by returning a [`flowpresets`](#sm.flowpresets) name
       * or the next state in `FlowSM` is taken
       * or the SM is set to finished (permanently ended)
-   2. Unlocks the SM, unless a dialog is shown (see module [**dialog**](dialog)), as it should not be possible to trigger the next state before the dialog is closed. The SM keeps being locked if:
+   2. Unlocks the SM, unless a dialog is shown (see module <a href="./dialog"><img alt="dialog" src="badges/dialog--m-19.6-s0_1.svg" height="22" align="absmiddle"></a>), as it should not be possible to trigger the next state before the dialog is closed. The SM keeps being locked if:
       * If the state was started with `FlowSM` defaults (if the key "dialog" was used)
       * Calling [`showDLG`](dialog#showDLG) within the state to show the dialog
       * If you start a dialog by your own code then you should use `lockSM` to keep the SM locked while the dialog is open. Upon ending the dialog make sure to use `unlockSM`.

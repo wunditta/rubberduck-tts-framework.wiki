@@ -8,7 +8,7 @@ If you are using Sublime Text you may want to install the package "Tabletop Simu
 
 The following modules are included:
 
-|           Module           | Purpose
+|            Module            | Purpose
 |---|---|
 | <a href="./core"><img alt="core" src="badges/core-666666-m-19.6-s0_1.svg" height="22" align="absmiddle"></a> | Basic functions used by all other modules, e.g. `...`
 | <a href="./statemachine"><img alt="statemachine" src="badges/statemachine-1489B7-m-19.6-s0_1.svg" height="22" align="absmiddle"></a> | Enables to run smaller code packages (states) and wait between each of them until the players trigger the next. Typical examples are interactive setup procedures (table is prepared, a dialog is shown, further things are prepared depending on the dialog choices), or different phases within a player turn.

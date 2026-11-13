@@ -30,7 +30,7 @@ sm.flowpresets = {
 
 ## Member Variables
 
-| Variable | Description |     Type    
+| Variable | Description |      Type     
 |---|---|---|
 | [`FlowSM`](#defaultflow) | A table of strings or tables, specifying the default order of the states | <img alt="str/tab{}" src="badges/str-tab-tab-c1c1c1.svg" height="14" align="absmiddle">
 | [`FuncsSM`](#FuncsSM) | A table of state functions, one for each state: `FuncsSM.setup = function(ctx) … end`. | <img alt="func{}" src="badges/func-tab-E07551.svg" height="14" align="absmiddle">

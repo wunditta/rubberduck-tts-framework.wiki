@@ -31,10 +31,10 @@ This feature is only supported by functions where it makes sense. To see, which 
 While you can assign the values directly to table `PrefsRTF`, it is recommended to use `setPref` and `getPref` to set and get the values (e.g. it avoids the "attempt to index a nil value" error for non-existing keys):
 
 * **`setPref(path, value)`**:
-  * **`path`** [str/str{}]: The key path to the parameter as string in dot notation (e.g. "placeObj.dest.type"), or as list of strings (e.g. {"placeObj", "dest", "type"}) (without `PrefsRTF`). It has to use this structure:
+  * **`path`** <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">&vert;<img alt="str{}" src="badges/default-str-tab-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">: The key path to the parameter as string in dot notation (e.g. "placeObj.dest.type"), or as list of strings (e.g. {"placeObj", "dest", "type"}) (without `PrefsRTF`). It has to use this structure:
     * `<function name>.<parameter name>` for a single parameter, or just
     * `<function name>` for multiple parameters (value must be a table)
-  * **`value`** [var]: The value to assign.
+  * **`value`** <img alt="var" src="badges/default-var-e0e270-14-s-0_05.svg" height="15" align="absmiddle">: The value to assign.
     * Assign one parameter: provide value, e.g. `setPref("placeObj.dest.type", "snap")`
     * Assign multiple parameters: provide a (keyed) table, e.g. `setPref("placeObj.dest", {type="snap", dest="guid"})`
     * Use `nil` to delete a preference.
@@ -77,9 +77,9 @@ If presets are supported in a function is shown in the "Function Summary" tables
 **Note**: Some modules have already defined some default presets, which is noted under the heading "Presets" (e.g. [**statemachine**](statemachine.md#Presets)). Therefore directly assigning presets to `PresetsRTF` will overwrite them. This does not cause issues by itself, as they are not used by any modules. So overwriting is OK, if you do not need the default presets. Otherwise, or if you want to edit the presets during runtime use the following functions:
 
 * **`setPreset(preset, path, value)`**:
-  * **`preset`** [str]: The preset name (note: this is for convenience only, as internally the preset name is dot-chained with the path `<preset>.<path>`; so you could also leave this empty and specify the preset name with the path).
-  * ***`path`** [str/str{}] (optional)*: The key path to the parameter as string in dot notation (e.g. `placeObj.obj`), or as list of strings (e.g. `{"placeObj", "obj"}`). It has to use this structure: `<function name>[.<parameter name>]`. This can be left out (see first example below): if the second parameter is not a list of strings it is interpreted as value parameter.
-  * **`value`** [var]: The value to assign, typically a keyed table with all parameters for one or more function.
+  * **`preset`** <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">: The preset name (note: this is for convenience only, as internally the preset name is dot-chained with the path `<preset>.<path>`; so you could also leave this empty and specify the preset name with the path).
+  * ***`path`** <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">&vert;<img alt="str{}" src="badges/default-str-tab-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle"> (optional)*: The key path to the parameter as string in dot notation (e.g. `placeObj.obj`), or as list of strings (e.g. `{"placeObj", "obj"}`). It has to use this structure: `<function name>[.<parameter name>]`. This can be left out (see first example below): if the second parameter is not a list of strings it is interpreted as value parameter.
+  * **`value`** <img alt="var" src="badges/default-var-e0e270-14-s-0_05.svg" height="15" align="absmiddle">: The value to assign, typically a keyed table with all parameters for one or more function.
     * One function: provide parameter table, e.g. `setPreset("preset1.placeObj", {obj="guid", dest={type="snap", dest="guid"}})`
     * Multiple functions: provide nested table, e.g. `setPreset("preset1", {placeObj = {obj="guid", dest={type="snap", dest="guid"}}, func2 = {...}})`
     * Use `nil` with path `<preset name>` to delete a preference.
@@ -125,8 +125,8 @@ Registers a new exception (`addException` does only this), displays notification
 For each used feature the corresponding function with its parameters is specified. The functions are:
 
 * **`addException`**: Has the following parameters:
-  * **`severity`** [num]: The higher the number the worse (e.g. `error=2`, `note=1`, `info=0`).
-  * ***`data`** [var] (optional)*: Any type of data, which should be kept for later with the exception (e.g. an object, text, table). It has no function within the module. It can be a mere label for the severity or be used to run different code depending on its value.
+  * **`severity`** <img alt="num" src="badges/default-num-DDA6A1-14-s-0_05.svg" height="15" align="absmiddle">: The higher the number the worse (e.g. `error=2`, `note=1`, `info=0`).
+  * ***`data`** <img alt="var" src="badges/default-var-e0e270-14-s-0_05.svg" height="15" align="absmiddle"> (optional)*: Any type of data, which should be kept for later with the exception (e.g. an object, text, table). It has no function within the module. It can be a mere label for the severity or be used to run different code depending on its value.
 * *[**`showNote`**](#showNote)(optional)*: Shows a graphical dialog to all players (optional). See the function's parameter description.
 * *[**`setFlowSM`**](statemachine.md#setFlowSM) (optional)*: Changes the flow of the state machine (optional). See the function's parameter description.
 
@@ -141,8 +141,8 @@ regException({addException={type="error", severity=2},
 "max": `getExceptions` returns the highest severity of all collected exceptions.
 
 
-* **Type** [str]: A key of `exceptionTypesRTF`: `error`, `note` or `info` by default; add your own types to the table. The type defines the severity, the title and the color of the message.
-* **Severity** [num]: The higher the number the worse (`error=2`, `note=1`, `info=0`). `getExceptions` returns the highest severity of all collected exceptions.
+* **Type** <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">: A key of `exceptionTypesRTF`: `error`, `note` or `info` by default; add your own types to the table. The type defines the severity, the title and the color of the message.
+* **Severity** <img alt="num" src="badges/default-num-DDA6A1-14-s-0_05.svg" height="15" align="absmiddle">: The higher the number the worse (`error=2`, `note=1`, `info=0`). `getExceptions` returns the highest severity of all collected exceptions.
 * **Display**: Register the function which shows an exception to the players with `regShowException(fn)`; it is called with the entry. Without a registered function the title and text are broadcast to all players in the type's color.
 * **Entry**: `{type=, severity=, title=, color=, text=, data=}`; `data` is anything the caller wants to keep with the exception (e.g. the object concerned).
 
@@ -167,9 +167,9 @@ clearExceptions()
 
 Debug messages are for the coder during development, not for the players: they go to the console only (TTS's system console and, with the Tabletop Simulator Editor package, the panel in Sublime Text) through `log`. Nothing is collected or shown in the game; for that see [Exceptions](#Exceptions).
 
-* **Level** [str]: one of `notification`, `warning`, `error` (hardcoded, no own levels). The message is prefixed with the level in upper case.
+* **Level** <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">: one of `notification`, `warning`, `error` (hardcoded, no own levels). The message is prefixed with the level in upper case.
 * **`error`**: the message is written with a stack trace, so the place of the call can be found.
-* **`data`** [var]: anything to be logged with the message (a table is logged with `log`'s formatting).
+* **`data`** <img alt="var" src="badges/default-var-e0e270-14-s-0_05.svg" height="15" align="absmiddle">: anything to be logged with the message (a table is logged with `log`'s formatting).
 
 ```lua
 addDebug("warning", "preset 'mirror' has no entry for getSnapPos", p)
@@ -179,15 +179,15 @@ addDebug("warning", "preset 'mirror' has no entry for getSnapPos", p)
 
 ## Member Variables
 
-| Variable | Description | Type
+| Variable | Description | &nbsp;Type&nbsp; 
 |---|---|---|
-| [`boardsRTF={}`](#Places) | A table of base objects for placesRTF, mostly boardsRTF or mats with snap points. Those may have multiple states. | [tab]
-| [`onSaveLoadFuncsRTF={}`](#onSaveLoadFuncsRTF) | A table holding functions to be all run upon game save and load. | [func{}]
-| [`persistentDataRTF={}`](#persistentDataRTF) [tab] | A table to store persistent data in (survives save and load). | [tab]
-| [`placesRTF={}`](#Places) | A table of keyed items, where the key is the place and the value specifies a snap point, a container, or a zone. | [tab]
-| [`exceptionTypesRTF`](#Exceptions) | The exception types (`error`, `note`, `info` by default) with their severity, title and color. | [tab{}]
-| [`PrefsRTF`](#PrefsRTF) | A table holding the user settings for the framework | [tab]
-| [`PresetsRTF`](#PresetsRTF) | A table of named presets, each holding parameters for one or more functions. | [tab{}]
+| [`boardsRTF={}`](#Places) | A table of base objects for placesRTF, mostly boardsRTF or mats with snap points. Those may have multiple states. | <img alt="tab" src="badges/default-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle">
+| [`onSaveLoadFuncsRTF={}`](#onSaveLoadFuncsRTF) | A table holding functions to be all run upon game save and load. | <img alt="func{}" src="badges/default-func-tab-E07551-14-s-0_05.svg" height="15" align="absmiddle">
+| [`persistentDataRTF={}`](#persistentDataRTF) <img alt="tab" src="badges/default-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle"> | A table to store persistent data in (survives save and load). | <img alt="tab" src="badges/default-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle">
+| [`placesRTF={}`](#Places) | A table of keyed items, where the key is the place and the value specifies a snap point, a container, or a zone. | <img alt="tab" src="badges/default-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle">
+| [`exceptionTypesRTF`](#Exceptions) | The exception types (`error`, `note`, `info` by default) with their severity, title and color. | <img alt="tab{}" src="badges/default-tab-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle">
+| [`PrefsRTF`](#PrefsRTF) | A table holding the user settings for the framework | <img alt="tab" src="badges/default-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle">
+| [`PresetsRTF`](#PresetsRTF) | A table of named presets, each holding parameters for one or more functions. | <img alt="tab{}" src="badges/default-tab-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle">
 
 ### onSaveLoadFuncsRTF<a id="onSaveLoadFuncsRTF"></a>
 
@@ -227,32 +227,32 @@ Table legend: ***Pres: `Y`** = Prefs & Presets supported (all params); **`{param
 
 | Function | Description | Return | Pres
 |---|---|---|---|
-| [`argsRTF(specs [tab], settings [bool/tab], name [str], ...)`](#argsRTF) | A helper function used by most functions to normalize the given parameters (the varargs of the function) as table with honoring `PresetsRTF` and `PrefsRTF`. | [tab] | -
-| [`getPersist`](#getPersist) | Retrieves persistent data from `persistentData` with [`getTable`](#getTable). | [tab] | -
-| [`getPref(path [str/str{}])`](#getPref) | Gets a preference with the specified path (`<function>.<parameter>`, either as string e.g. "placeObj.options", or as list e.g. {"placeObj", "options"}). | [tab] | -
-| [`getPreset(path [str/str{}])`](#PresetsRTF) | Gets a preset with the specified path (typically just `<preset>`, but can be any level, e.g. `<preset>.<function>.<parameter>`), either as string e.g. "hold.setFlowSM.advance", or as list e.g. {"hold", "setFlowSM", "advance"}. | [tab] | -
-| [`onSaveLoadFuncsRTF={order={persistent=0}, persistent=func(event [str])}`](#onSaveLoadFuncsRTF) | A table holding functions to be all run upon game save and load. Add your own functions if you need to run code then. | [func{}] | -
-| [`regPersistentData(varname [str])`](#regPersistentData) | Register a variable to be persistent over saving and loading (otherwise the value is lost). | - | -
-| [`setPersist`](#setPersist) | Retrieves persistent data from `Opts` with [`setTable`](#setTable). | [tab] | -
-| [`setPreset(path [str/str{}], value [var])`](#PresetsRTF) | Defines a preset of function (or other) parameters by specifying the path (`<preset>.<function>.<parameter>`, either as string e.g. "hold.setFlowSM.advance", or as list e.g. {"hold", "setFlowSM", "advance"}). To **delete** specify `<preset name>`as path and the value as `nil`. | - | -
-| [`setPref(path [str/str{}], value [var])`](#setPref) | Sets a preference with the specified path (`<function>.<parameter>`, either as string e.g. "placeObj.options", or as list e.g. {"placeObj", "options"}). To **delete** a preference specify the value as `nil`. | - | -
+| [<code>argsRTF(specs <img alt="tab" src="badges/default-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle">, settings <img alt="bool" src="badges/default-bool-CBB3BE-14-s-0_05.svg" height="15" align="absmiddle">&vert;<img alt="tab" src="badges/default-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle">, name <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">, ...)</code>](#argsRTF) | A helper function used by most functions to normalize the given parameters (the varargs of the function) as table with honoring `PresetsRTF` and `PrefsRTF`. | <img alt="tab" src="badges/default-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle"> | -
+| [`getPersist`](#getPersist) | Retrieves persistent data from `persistentData` with [`getTable`](#getTable). | <img alt="tab" src="badges/default-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle"> | -
+| [<code>getPref(path <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">&vert;<img alt="str{}" src="badges/default-str-tab-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">)</code>](#getPref) | Gets a preference with the specified path (`<function>.<parameter>`, either as string e.g. "placeObj.options", or as list e.g. {"placeObj", "options"}). | <img alt="tab" src="badges/default-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle"> | -
+| [<code>getPreset(path <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">&vert;<img alt="str{}" src="badges/default-str-tab-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">)</code>](#PresetsRTF) | Gets a preset with the specified path (typically just `<preset>`, but can be any level, e.g. `<preset>.<function>.<parameter>`), either as string e.g. "hold.setFlowSM.advance", or as list e.g. {"hold", "setFlowSM", "advance"}. | <img alt="tab" src="badges/default-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle"> | -
+| [<code>onSaveLoadFuncsRTF={order={persistent=0}, persistent=func(event <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">)}</code>](#onSaveLoadFuncsRTF) | A table holding functions to be all run upon game save and load. Add your own functions if you need to run code then. | <img alt="func{}" src="badges/default-func-tab-E07551-14-s-0_05.svg" height="15" align="absmiddle"> | -
+| [<code>regPersistentData(varname <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">)</code>](#regPersistentData) | Register a variable to be persistent over saving and loading (otherwise the value is lost). | - | -
+| [`setPersist`](#setPersist) | Retrieves persistent data from `Opts` with [`setTable`](#setTable). | <img alt="tab" src="badges/default-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle"> | -
+| [<code>setPreset(path <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">&vert;<img alt="str{}" src="badges/default-str-tab-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">, value <img alt="var" src="badges/default-var-e0e270-14-s-0_05.svg" height="15" align="absmiddle">)</code>](#PresetsRTF) | Defines a preset of function (or other) parameters by specifying the path (`<preset>.<function>.<parameter>`, either as string e.g. "hold.setFlowSM.advance", or as list e.g. {"hold", "setFlowSM", "advance"}). To **delete** specify `<preset name>`as path and the value as `nil`. | - | -
+| [<code>setPref(path <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">&vert;<img alt="str{}" src="badges/default-str-tab-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">, value <img alt="var" src="badges/default-var-e0e270-14-s-0_05.svg" height="15" align="absmiddle">)</code>](#setPref) | Sets a preference with the specified path (`<function>.<parameter>`, either as string e.g. "placeObj.options", or as list e.g. {"placeObj", "options"}). To **delete** a preference specify the value as `nil`. | - | -
 
 ### Tables
 
 | Function | Description | Return | Pres
 |---|---|---|---|
-| [`getTable(var [tab], keys [str{}/str])`](#getTable) | This function gets a value of a key-value table regardless on which nested level. This is an alternative to a[k1][k2], or a.k1.k2, but avoids an error if any nest key is nil. `keys` as in `setTable` (list, or path "a.b.c"). | [var] | -
-| [`setTable(tgt [var{}], src [var/var{}], keys [str{}], insert [bool/num])`](#setTable) | Sets a value into a key-value table regardless on which nested level with different options how the value(s) are joined with existing values for flat lists. | [tab] | -
-| `table.keys(keys [str{}/str])` | The key list for `setTable`/`getTable`: a list is copied, a path string "a.b.c" is split at the dots. | [str{}] | -
+| [<code>getTable(var <img alt="tab" src="badges/default-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle">, keys <img alt="str{}" src="badges/default-str-tab-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">&vert;<img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">)</code>](#getTable) | This function gets a value of a key-value table regardless on which nested level. This is an alternative to a[k1][k2], or a.k1.k2, but avoids an error if any nest key is nil. `keys` as in `setTable` (list, or path "a.b.c"). | <img alt="var" src="badges/default-var-e0e270-14-s-0_05.svg" height="15" align="absmiddle"> | -
+| [<code>setTable(tgt <img alt="var{}" src="badges/default-var-tab-e0e270-14-s-0_05.svg" height="15" align="absmiddle">, src <img alt="var" src="badges/default-var-e0e270-14-s-0_05.svg" height="15" align="absmiddle">&vert;<img alt="var{}" src="badges/default-var-tab-e0e270-14-s-0_05.svg" height="15" align="absmiddle">, keys <img alt="str{}" src="badges/default-str-tab-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">, insert <img alt="bool" src="badges/default-bool-CBB3BE-14-s-0_05.svg" height="15" align="absmiddle">&vert;<img alt="num" src="badges/default-num-DDA6A1-14-s-0_05.svg" height="15" align="absmiddle">)</code>](#setTable) | Sets a value into a key-value table regardless on which nested level with different options how the value(s) are joined with existing values for flat lists. | <img alt="tab" src="badges/default-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle"> | -
+| <code>table.keys(keys <img alt="str{}" src="badges/default-str-tab-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">&vert;<img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">)</code> | The key list for `setTable`/`getTable`: a list is copied, a path string "a.b.c" is split at the dots. | <img alt="str{}" src="badges/default-str-tab-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle"> | -
 
 ### Exceptions & Debug
 
 | Function | Description | Return | Pres
 |---|---|---|---|
-| [`addException{severity [num], data [var]}`](#regException) | Adds an exception with additional data. Generally it is advised to use `regException`. | - | Y
-| [`addDebug(level [str], text [str], data [var])`](#debug) | Writes a debug message for the coder to the console: level `notification`, `warning` or `error` (with stack trace). | - | -
+| [<code>addException{severity <img alt="num" src="badges/default-num-DDA6A1-14-s-0_05.svg" height="15" align="absmiddle">, data <img alt="var" src="badges/default-var-e0e270-14-s-0_05.svg" height="15" align="absmiddle">}</code>](#regException) | Adds an exception with additional data. Generally it is advised to use `regException`. | - | Y
+| [<code>addDebug(level <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">, text <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">, data <img alt="var" src="badges/default-var-e0e270-14-s-0_05.svg" height="15" align="absmiddle">)</code>](#debug) | Writes a debug message for the coder to the console: level `notification`, `warning` or `error` (with stack trace). | - | -
 | [`clearExceptions()`](#clearExceptions) | Empties the list of collected exceptions. | - | -
-| [`getExceptions()`](#getException) | Returns 1) the collected exceptions as list of entries and 2) the highest severity of them (0 if none). | 1) [tab{}]<br>2) [num] | -
+| [`getExceptions()`](#getException) | Returns 1) the collected exceptions as list of entries and 2) the highest severity of them (0 if none). | 1) <img alt="tab{}" src="badges/default-tab-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle"><br>2) <img alt="num" src="badges/default-num-DDA6A1-14-s-0_05.svg" height="15" align="absmiddle"> | -
 | [`regException(...)`](#regException) | Registers an exception with `addException`, `showNote`, and `setFlowSM` at once, typically used with a preset. | - | Y
 |[`showNote(type)]
 
@@ -270,12 +270,12 @@ Every framework function which takes its parameters as a table uses argsRTF, so 
 
 **Parameters**
 
-* **`specs`** [tab]: Holds two things:
+* **`specs`** <img alt="tab" src="badges/default-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle">: Holds two things:
   * The keys for the parameters as flat list (in the order they should be provided)
   * The default values as keyed items
-* **`settings=true`** [bool/tab]: If `false` values in `PrefsRTF` are ignored, thus preventing this functionality. Instead of true/false a table can be provided with the keys of the parameters, which are supported (settings for unlisted keys are ignored).
-* **`name`** [str]: The function name to get the values from `PrefsRTF` and to find the function's part in a preset. Without it neither is applied. (Note: Unfortunately there is no way to get the name of the current function, so it is necessary to provide it.)
-* **`...`** [var]: The arguments of the function as it received them (see [Function Calls](Home#functioncalls)).
+* **`settings=true`** <img alt="bool" src="badges/default-bool-CBB3BE-14-s-0_05.svg" height="15" align="absmiddle">&vert;<img alt="tab" src="badges/default-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle">: If `false` values in `PrefsRTF` are ignored, thus preventing this functionality. Instead of true/false a table can be provided with the keys of the parameters, which are supported (settings for unlisted keys are ignored).
+* **`name`** <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">: The function name to get the values from `PrefsRTF` and to find the function's part in a preset. Without it neither is applied. (Note: Unfortunately there is no way to get the name of the current function, so it is necessary to provide it.)
+* **`...`** <img alt="var" src="badges/default-var-e0e270-14-s-0_05.svg" height="15" align="absmiddle">: The arguments of the function as it received them (see [Function Calls](Home#functioncalls)).
 
 **Example**
 
@@ -306,13 +306,13 @@ Sets or joins one or multiple values into a table and returns the final table. T
 
 **Parameters**
 
-* **`tgt`** [tab]: The table to be changed (is changed as it is given as reference)
-* **`src`** [var]: The value to be set into the table. Use value "nil" (with insert=nil) to remove a nested table. Use "{}" to create an empty nested table. The default behavior is that existing keys are replaced with val, new keys are created and val is assigned. This can be changed with "insert"
-* **`src{}`** [var{}]: MULTI assignment: If you provide multiple values as flat table (no key-val), you can set values to multiple keys at once. The last key in "keys" MUST be a table (see examples "g"). All those keys are getting assigned the corresponding value form the "val" table. AUTOREPEAT: If there are less values than keys, the last value will be assigned to the remaining keys (see examples "f" and "h"), except if insert=4 or 6. Note: val={1}/key={"a","b","c"} will fill {"a","b","c"} with {1,1,1}, but if val={nil,1}, then it will fill with {nil,1,1}
-* **`keys`** [str{}]: Any number of keys (at least 1) as table, where each subsequent key defines a nested table of the key before. NOTE: If you pass keys as variable it is overwritten by the function. To prevent this pass a copy (see table.copy).
-* **`keys`** [str]: Alternatively to a key list you can specify a key path as string, e.g. "opts.players.white".
+* **`tgt`** <img alt="tab" src="badges/default-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle">: The table to be changed (is changed as it is given as reference)
+* **`src`** <img alt="var" src="badges/default-var-e0e270-14-s-0_05.svg" height="15" align="absmiddle">: The value to be set into the table. Use value "nil" (with insert=nil) to remove a nested table. Use "{}" to create an empty nested table. The default behavior is that existing keys are replaced with val, new keys are created and val is assigned. This can be changed with "insert"
+* **`src{}`** <img alt="var{}" src="badges/default-var-tab-e0e270-14-s-0_05.svg" height="15" align="absmiddle">: MULTI assignment: If you provide multiple values as flat table (no key-val), you can set values to multiple keys at once. The last key in "keys" MUST be a table (see examples "g"). All those keys are getting assigned the corresponding value form the "val" table. AUTOREPEAT: If there are less values than keys, the last value will be assigned to the remaining keys (see examples "f" and "h"), except if insert=4 or 6. Note: val={1}/key={"a","b","c"} will fill {"a","b","c"} with {1,1,1}, but if val={nil,1}, then it will fill with {nil,1,1}
+* **`keys`** <img alt="str{}" src="badges/default-str-tab-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">: Any number of keys (at least 1) as table, where each subsequent key defines a nested table of the key before. NOTE: If you pass keys as variable it is overwritten by the function. To prevent this pass a copy (see table.copy).
+* **`keys`** <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">: Alternatively to a key list you can specify a key path as string, e.g. "opts.players.white".
 * **`keys=nil`**: If keys is nil then var must be a flat array (no key=val pairs, just values). val will be inserted as specified by insert.
-* **`insert`** [bool/num]: How to insert val in var.
+* **`insert`** <img alt="bool" src="badges/default-bool-CBB3BE-14-s-0_05.svg" height="15" align="absmiddle">&vert;<img alt="num" src="badges/default-num-DDA6A1-14-s-0_05.svg" height="15" align="absmiddle">: How to insert val in var.
     * 0/nil: Add/Replace: Add new values, replace existing. Use this to remove a key completely (e.g. {var, nil, {"a", "b"}} to remove key "b" in sub-table "a")
     * 1/true: Join: The values from val (flat table) are inserted into the existing table (see example 1d), or a new table is created, i.e. the result is always a table (for the last key), regardless if val is a table or not:
         * If the last key does not exist, then a new table(!) is created and then the new values are inserted into this (see example 1c).
@@ -389,10 +389,10 @@ Examples are grouped with the number of the insert mode. Examples with the same 
 
 | Function | Description | Return | Pres
 |---|---|---|---|
-| `loadRTF()` | Called by `onLoad`. Runs all [`onSaveLoadFuncsRTF`](#onSaveLoadFuncsRTF) with the parameter "load". | [tab] | -
+| `loadRTF()` | Called by `onLoad`. Runs all [`onSaveLoadFuncsRTF`](#onSaveLoadFuncsRTF) with the parameter "load". | <img alt="tab" src="badges/default-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle"> | -
 | `onLoad` | This function is <a href="https://api.tabletopsimulator.com/events/#onload">called by TTS automatically</a> when a game is loaded. With the RTF it runs all [`onSaveLoadFuncsRTF`](#onSaveLoadFuncsRTF) with the parameter "load". | - | -
 | `onSave` | This function is <a href="https://api.tabletopsimulator.com/events/#onsave">called by TTS automatically</a> when a game is saved.  With the RTF it runs all [`onSaveLoadFuncsRTF`](#onSaveLoadFuncsRTF) with the parameter "save". | - | -
-| `saveRTF()` | Called by `onSave`. Runs all [`onSaveLoadFuncsRTF`](#onSaveLoadFuncsRTF) functions with the parameter "save". | [str] | -
+| `saveRTF()` | Called by `onSave`. Runs all [`onSaveLoadFuncsRTF`](#onSaveLoadFuncsRTF) functions with the parameter "save". | <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle"> | -
 | [`onSaveLoadFuncsRTF.persistent`](#persistentDataRTF) | Saves and loads the whole table `persistentDataRTF` JSON encoded. | - | -
 
 ***Pres: `Y`** = Prefs & Presets supported (all params); **`{params}`** = Presets all & named Prefs parameters supported; **`Preset`** = Only Presets, no Prefs; **`-`** = None supported*
@@ -413,7 +413,7 @@ The table `persistentDataRTF` is provided by default to store persistent data. I
 
 **Parameters**
 
-* **`varname [str]`**: The name of the variable to be stored persistently.
+* **<code>varname <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle"></code>**: The name of the variable to be stored persistently.
 
 **Example**
 

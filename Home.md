@@ -8,14 +8,14 @@ If you are using <a href="https://www.sublimetext.com">Sublime Text</a> you may 
 
 The following modules are included:
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Module&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Purpose
+| Module | Purpose
 |---|---|
-| <a href="./core"><img alt="**core**" src="badges/file-core-666666-19.6-s0_1-b.svg" height="22" align="absmiddle"></a> | Basic functions used by all other modules, e.g. `...`
+| [**core**](core.md) | Basic functions used by all other modules, e.g. `...`
 | [**object**](object.md) | Functions for manipulating objects, finding objects, getting infos of objects, etc.
-| <a href="./dialog"><img alt="**dialog**" src="badges/file-dialog-AD1E50-19.6-s0_1-b.svg" height="22" align="absmiddle"></a> | The basic function is to automatically collect the dialog choices in a table. I also allows for more graphical dialogs, i.e. replacing a checkbox, radio buttons, multi-state buttons with images in a quite easy way. Furthermore it is possible to create dynamically generated dialogs where parts of are hidden depending on other selections.
-| <a href="./statemachine"><img alt="**statemachine**" src="badges/file-statemachine-1489B7-19.6-s0_1-b.svg" height="22" align="absmiddle"></a> | Enables to run smaller code packages (states) and wait between each of them until the players trigger the next. Typical examples are interactive setup procedures (table is prepared, a dialog is shown, further things are prepared depending on the dialog choices), or different phases within a player turn.
-| [**workflow**](workflow.md) | A more advanced feature to allow parameterized game setups or other procedures. By writing functions for fundamental things to be done, a workflow (which is basically a nested table) will call those functions with certain parameters. This allows to run different workflows with minimal coding and allows to create game expansions later without the need to rewrite the main game mod (see <a href="./addons"><img alt="**addons**" src="badges/file-addons-89790F-19.6-s0_1-b.svg" height="22" align="absmiddle"></a>).
-| <a href="./dev"><img alt="**dev**" src="badges/file-dev-000000-19.6-s0_1-b.svg" height="22" align="absmiddle"></a> | Helper functions for development, e.g. creating custom decks with filter parameters.
+| [**dialog**](dialog.md) | The basic function is to automatically collect the dialog choices in a table. I also allows for more graphical dialogs, i.e. replacing a checkbox, radio buttons, multi-state buttons with images in a quite easy way. Furthermore it is possible to create dynamically generated dialogs where parts of are hidden depending on other selections.
+| [**statemachine**](statemachine.md) | Enables to run smaller code packages (states) and wait between each of them until the players trigger the next. Typical examples are interactive setup procedures (table is prepared, a dialog is shown, further things are prepared depending on the dialog choices), or different phases within a player turn.
+| [**workflow**](workflow.md) | A more advanced feature to allow parameterized game setups or other procedures. By writing functions for fundamental things to be done, a workflow (which is basically a nested table) will call those functions with certain parameters. This allows to run different workflows with minimal coding and allows to create game expansions later without the need to rewrite the main game mod (see [**addons**](addons.md)).
+| [**dev**](dev.md) | Helper functions for development, e.g. creating custom decks with filter parameters.
 
 The basic features of each module are explained in more detail in the section **Core Concepts** in the documentation of each module.
 
@@ -82,7 +82,7 @@ foobar({preset="example", "ipsum"})         -- p = {foo="ipsum", bar=42, pos={x=
 
 ### Addons
 
-The framework supports additively loaded addons or expansions into you main game. Those addons may carry new code, which integrates into the code of the main game (without the need to change the code). For example, the addon may alter the setup workflow, extend the pool of card decks to select from, introduce a new or additional game boards which will all integrate automatically. For more details see page <a href="./addons"><img alt="**addons**" src="badges/file-addons-89790F-19.6-s0_1-b.svg" height="22" align="absmiddle"></a> (this is not a module, but just explains the whole concept of addons in one place).
+The framework supports additively loaded addons or expansions into you main game. Those addons may carry new code, which integrates into the code of the main game (without the need to change the code). For example, the addon may alter the setup workflow, extend the pool of card decks to select from, introduce a new or additional game boards which will all integrate automatically. For more details see page [**addons**](addons.md) (this is not a module, but just explains the whole concept of addons in one place).
 
 ### Debugging
 

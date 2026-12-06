@@ -6,7 +6,7 @@ This and many other modules are designed to allow addons to be loaded into the g
 
 This is a module of the "Rubberduck TTS Framework" and depends on these other modules: [**`core`**](core.md) [**`dialog`**](dialog.md)
 
-## Core Concept - How the State Machine works<a name="flowcontrol"></a>
+## Core Concept - How the State Machine works<a id="flowcontrol"></a>
 
 ### Principles
 * Like all state machines only one state is the "current state" at any given time, and only one state can run at any given time.
@@ -16,21 +16,21 @@ This is a module of the "Rubberduck TTS Framework" and depends on these other mo
   * Pending: If the SM is asleep (does not run). The current state is run the next time the SM is triggered.
 * Each state defines the next state to be run. For a mostly linear default flow, or to utilize preset parameters for each state, it is possible to define the flow upfront (`FlowSM`).
 
-### State Parameters<a name="stateinfo"></a>
-The following parameters are central for the SM and hold the state info and info how the SM should advance.
-* **`prev`** [str]: The id (name) of the previously run state (may not follow the order in `FlowSM`), as info only.
-* **`state`** [str]: The id (name) of the current state. It is strongly recommended to **not** set this directly. Always use `setFlowSM` to determine the next state to run.
-* **`next`** [str/num]: The next state to run.
+### State Parameters<a id="stateinfo"></a>
+The following parameters are central for the SM and hold the state info and info how the SM should advance. They are used by multiple functions with the same meaning, e.g. `setFlowSM`, `getStateSM`, 
+* **`prev`** <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">: The id (name) of the previously run state (may not follow the order in `FlowSM`), as info only.
+* **`state`** <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">: The id (name) of the current state. It is strongly recommended to **not** set this directly. Always use `setFlowSM` to determine the next state to run.
+* **`next`** <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">&vert;<img alt="num" src="badges/default-num-DDA6A1-14-s-0_05.svg" height="15" align="absmiddle">: The next state to run.
   * `getStateSM`: As return parameter it will always be a string value, i.e. the state id/name.
   * `setFlowSM`: To specify the next state to run you can use these options:
-    * "id" [str]: The id/name of the state, i.e. the name of a `FuncsSM` function.
-    * `-1/0/1+` [num]: A positive number will set the corresponding state in `FlowSM`; 0 resets the SM (as if never ran); -1 finishes the SM (no state function will be called by `runSM`).
+    * "id" <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">: The id/name of the state, i.e. the name of a `FuncsSM` function.
+    * `-1/0/1+` <img alt="num" src="badges/default-num-DDA6A1-14-s-0_05.svg" height="15" align="absmiddle">: A positive number will set the corresponding state in `FlowSM`; 0 resets the SM (as if never ran); -1 finishes the SM (no state function will be called by `runSM`).
     *  **Note**: If you defined the specified state in `FlowSM` with additional parameters (e.g. advance, restart) then those parameters will be used, unless you set them with `setFlowSM` too.
-* **`advance=true`** [bool]: After finishing the current state the SM should advance to the next state (`true`), or keep the current state otherwise (`false`).
-* **`restart=false`** [bool/num]: This defines if the SM should be run again after this state has finished, i.e. after the next state was set the machine is started and will run the next state immediately:
-  * `true/false` [bool]: `true` will always continue, `false` will wait (default).
-  * `1+` [num]: The SM will be started automatically if the current speed is ≥ n, i.e. n is the **minimum** number `flowspeedSM` has to be to restart the SM automatically (in other words: the higher n is, the higher the speed needs to be to run it automatically). (Note: `0` would behave the same way as `true`.)
-* **`onload=false`** [bool]: After a game load the machine continues with the current state. Default is false: after a load the machine waits for a trigger.
+* **`advance=true`** <img alt="bool" src="badges/default-bool-CBB3BE-14-s-0_05.svg" height="15" align="absmiddle">: After finishing the current state the SM should advance to the next state (`true`), or keep the current state otherwise (`false`).
+* **`restart=false`** <img alt="bool" src="badges/default-bool-CBB3BE-14-s-0_05.svg" height="15" align="absmiddle">&vert;<img alt="num" src="badges/default-num-DDA6A1-14-s-0_05.svg" height="15" align="absmiddle">: This defines if the SM should be run again after this state has finished, i.e. after the next state was set the machine is started and will run the next state immediately:
+  * `true/false` <img alt="bool" src="badges/default-bool-CBB3BE-14-s-0_05.svg" height="15" align="absmiddle">: `true` will always continue, `false` will wait (default).
+  * `1+` <img alt="num" src="badges/default-num-DDA6A1-14-s-0_05.svg" height="15" align="absmiddle">: The SM will be started automatically if the current speed is ≥ n, i.e. n is the **minimum** number `flowspeedSM` has to be to restart the SM automatically (in other words: the higher n is, the higher the speed needs to be to run it automatically). (Note: `0` would behave the same way as `true`.)
+* **`onload=false`** <img alt="bool" src="badges/default-bool-CBB3BE-14-s-0_05.svg" height="15" align="absmiddle">: After a game load the machine continues with the current state. Default is false: after a load the machine waits for a trigger.
 
 | SM Status | State Info | Example
 |---|---|---|
@@ -52,10 +52,10 @@ The following parameters are central for the SM and hold the state info and info
 3. Within the coroutine the SM waits until the state function has **ended**. Immediately after it ended:
     1. Sets the **next state** depending on the state parameters (internal: using `advanceStateSM`):
         * either it was specified within the finished state (with `setFlowSM`)
-        * or by returning a [`flowpresets`](#sm.flowpresets) name
+        * or by returning the name of a [preset](#Presets)
         * or the next state in `FlowSM` is taken
         * or the SM is set to finished (permanently ended)
-    2. Unlocks the SM, except if a dialog (module <a href="./dialog"><img alt="dialog" src="badges/file-dialog-ececec-19.2-s0_05.svg" height="20" align="absmiddle"></a>) is shown, as it should not be possible to trigger the next state before the dialog is closed. In more details this means the SM keeps being locked if:
+    2. Unlocks the SM, except if a dialog (module <a href="./dialog"><img alt="**dialog**" src="badges/file-dialog-AD1E50-19.6-s0_1-b.svg" height="22" align="absmiddle"></a>) is shown, as it should not be possible to trigger the next state before the dialog is closed. In more details this means the SM keeps being locked if:
         * the state was started from `FlowSM` (if the key "dialog" was used)
         * calling [`showDLG`](dialog.md#showDLG) within the state to show the dialog
         * If you start a dialog by your own code then you should use `lockSM` to keep the SM locked while the dialog is open. Upon ending the dialog make sure to use `unlockSM`.
@@ -66,7 +66,7 @@ The following parameters are central for the SM and hold the state info and info
     * to be started again (calling `runSM`) with e.g. the press of a button
     * upon loading the game if `onload` is true
 
-### Default Flow and More<a name="defaultflow"></a>
+### Default Flow and More<a id="defaultflow"></a>
 
 ```lua
 -- Simple
@@ -89,19 +89,42 @@ Each element is provided in one of two ways:
     * Ending the dialog: With "OK" the **next** state is called (`advance=true, restart=true`; to immediately run code acting upon the made choices). "Cancel" closes the dialog and stays with the current state and waits again. All this behavior can be changed by setting your own flow parameters (pre-defined in `FlowSM` or during runtime with `setFlowSM`).
     * For simple cases no function in "FuncsSM" is needed. However, a function can be defined and is called before the dialog is shown (NOTE: Only for special cases. This state code is NOT run within the coroutine (except you define your own) and will run in parallel to the shown dialog. If you want to prepare something before the dialog or do something after, use additional states).
   * `workflow="phase" or true` (requires the "workflow" module): This depends on how the workflows are implemented. The value is forwarded to the workflow caller function. If only one workflow is defined then "true" will start it, otherwise the value defines which workflow to run. No "FuncsSM" function will be called (even if present).
-  * `text="key"`: The `TextsSM` key if it differs from the state name.
+  * `preset="name"`: Takes the `setFlowSM` part of this [preset](core.md#PresetsRTF) as the entry's flow parameters; parameters stated in the entry itself override it (e.g. `{id="init", preset="auto", onload=true}`).
 
-### Exceptions(...)<a name="Exceptions"></a>
+### Exceptions<a id="Exceptions"></a>
 
-General explanation of the concept....
-Similar to current, but flow parameters are set according to severity (equal or higher overrules lower)
+Exceptions are the core's [exceptions](core.md#Exceptions) (type, severity, text, display) plus their effect on the flow. `addExceptionSM{preset=, type=, text=, data=}` records an exception with the core's `addException` and applies the `setFlowSM` part of the preset, e.g. `hold` (the SM waits for a trigger whatever the speed, the players correct something) or a preset with `next="setupboard"` (that state runs again after the current one). The exceptions of a state are collected while it runs and evaluated when it has finished:
 
-* Exceptions: `addExceptionSM(kind, level, text)` — collected while a state runs, evaluated when it returns: `kind="hold"` → the machine waits for a trigger, whatever the speed (the players fix something); an exception that requires a state to run again sets `next` to that state's id; `level="error"|"note"` decides the colour and whether the texts are shown in a dialog or only in the chat *(decide)*. The texts are shown through a callback the dialog module registers (`registerShowSM(fn)`); the machine itself prints nothing. Today's `addUIStateException`, `getUIStateExceptions`, `removeUIStateExit`.
+* The list is cleared when a state starts, so `getExceptionsSM()` at the end of a state returns exactly what happened during this run.
+* **Severity rule**: The flow parameters of an exception are applied only if its severity is equal to or higher than the highest severity so far in this state. Among exceptions of the same severity the later one wins per parameter; a parameter which is `nil` in the preset leaves the value set before.
+* A state can check the highest severity before it goes on with critical steps: `if select(2, getExceptionsSM()) < 2 then ... end`.
+* The texts are shown by the function registered with the core's `regShowException`; the SM itself prints nothing.
 
-### Flags<a name="flags"></a>
+### Flags<a id="flags"></a>
 
-Shoul not be here, but as normal function description in the table
-* Flags: `flagSM(name, value)` / `flagSM(name)` — booleans that survive a load (in the record), cleared by `resetSM` (today's `setUIFlag`/`getUIFlag`, e.g. `cardmats`, `startdeck`, `qm_role`).
+A flag is a value the states need to remember across runs, saves and loads, e.g. which parts of a setup are done already, so a state which is run again (after an exception) does not repeat them. Flags live in the SM's persistent record and are cleared by a reset of the SM (`setFlowSM{next=0}`).
+
+* `setFlagSM(name, value)`: Sets the flag to `value` (any type; without `value` to `true`). `false` or `nil` deletes the flag.
+* `getFlagSM(name)`: Returns the value, or `nil` if the flag is not set.
+
+### Events<a id="Events"></a>
+
+Handlers can be registered for the events of the SM. They run for every state, also for states which the registering code does not know (e.g. the states of an addon, or the core's states from an addon's point of view).
+
+* **`start`**: A state begins to run (before its function is called).
+* **`end`**: The state function has returned (before the next state is determined).
+* **`sleep`**: The SM stops in a state and waits for a trigger.
+
+`onEventSM(event, fn)` registers a handler; several handlers per event are allowed and are called in the order of registration with `fn(event, stateinfo)` (`stateinfo` as given to the state functions, see [`FuncsSM`](#FuncsSM)). Return values are ignored, each handler runs in a `pcall` (a failing handler does not stop the SM) and on the main thread, not inside the state's coroutine.
+
+**Texts**: The texts shown around a state are the `texts` part of a [preset](core.md#PresetsRTF) named like the state: `texts={before={title, text}, after={title, text}}`. The SM only looks them up and hands them to the game: a handler registered by the game for `start` shows `before`, one for `sleep` shows `after` (where and how is the game's business, e.g. on the setup button). Without a handler nothing is shown.
+
+```lua
+PresetsRTF.setup = {texts={before={"- Standby -", "Suggested elements are being placed."},
+                           after={"Finalize Setup", "Optional: Change or remove randomly placed items on the board."}}}
+onEventSM("start", function(event, info) showStateText(getPreset({info.state, "texts", "before"})) end)
+onEventSM("sleep", function(event, info) showStateText(getPreset({info.state, "texts", "after"})) end)
+```
 
 ### Example
 
@@ -153,40 +176,30 @@ FuncsSM = {
 ```
 
 
-## Preferences
+## Presets
 
-Use `setPref` and `getPref` (see [`core`](core.md#prefsRTF)) to set and retrieve the preferences.
-
-| Path | Description
-|---|---|
-| [`sm.flowpresets`](#sm.flowpresets) | A table with nested keyed tables, which define a preset for `addExceptionSM` and the return value of a `FuncsSM` function.
-
-### sm.flowpresets<a name="sm.flowpresets"></a>
-
-Certain combinations of the parameters for advancing through the SM are used frequently. Here you can define preset combinations and refer to them by their name (key).
-
-For each nested table the key is an id/name and the value is a combination of the [**state parameters**](#stateinfo) and the parameters for function [`addExceptionSM`](#addExceptionSM) (you must use named parameters). If used as return value for a `FuncsSM` function the exception parameters are ignored. By default the following presets are defined:
+The SM uses the core's [`PresetsRTF`](core.md#PresetsRTF) in three places:
+* **Flow**: The `setFlowSM` part of a preset holds [state parameters](#stateinfo). It is used by the return value of a state function (`return "hold"`), by `addExceptionSM` and by `preset=` in `FlowSM`. The module defines these presets (change or add your own):
+* **Exceptions**: The `addException` part is used by `addExceptionSM` (see [Exceptions](#Exceptions)).
+* **Texts**: The `texts` part of a preset named like a state (see [Events](#Events)).
 
 ```lua
-sm.flowpresets = {
-  auto = {restart=true, onload=false},
-  hold = {advance=false, restart=false, onload=false},
-  finish = {next=-1, advance=false, restart=false, onload=false}
-}
+PresetsRTF.auto   = {setFlowSM={restart=true, onload=false}}
+PresetsRTF.hold   = {setFlowSM={advance=false, restart=false, onload=false}}
+PresetsRTF.finish = {setFlowSM={next=-1, advance=false, restart=false, onload=false}}
 ```
 
 ## Member Variables
 
-| Variable | Description | Type
+| Variable | Description | &nbsp;&nbsp;&nbsp;Type&nbsp;&nbsp;&nbsp; 
 |---|---|---|
-| [`FlowSM`](#defaultflow) | A table of strings or tables, specifying the default order of the states | [(str/tab){}]
-| [`FuncsSM`](#FuncsSM) | A table of state functions, one for each state: `FuncsSM.setup = function(ctx) … end`. | [func{}]
-| [`TextsSM`](#TextsSM) | A table with a subtables with texts to be shown before and after each state | [tab{}]
+| [`FlowSM`](#defaultflow) | A table of strings or tables, specifying the default order of the states | <img alt="(str/tab){}" src="badges/default-str-tab-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle">
+| [`FuncsSM`](#FuncsSM) | A table of state functions, one for each state: `FuncsSM.setup = function(ctx) … end`. | <img alt="func{}" src="badges/default-func-tab-E07551-14-s-0_05.svg" height="15" align="absmiddle">
 
-### FuncsSM<a name="FuncsSM"></a>
+### FuncsSM<a id="FuncsSM"></a>
 
 The table holding all state functions, i.e. when the SM is triggered the function with the name equal to the **current state** is called. The "ids" in the default flow defined in `FlowSM` must also reference to the same names.
-* Function definition: `FuncsSM.<name> = function(stateinfo [tab]) ... return "preset" end`
+* Function definition: <code>FuncsSM.&lt;name&gt; = function(stateinfo <img alt="tab" src="badges/default-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle">) ... return &quot;preset&quot; end</code>
 * States are run inside a coroutine, thus they run in parallel to the rest of the code.
 * A state must not call `runSM` itself, if the next state should be started immediately use `setFlowSM{restart=true}`.
 
@@ -196,7 +209,7 @@ Parameter given to each function: For convenience a table `{prev=, state=, speed
 
 **Return**
 
-For convenience the flow can be defined with a [`flowpreset`](#sm.flowpresets) as return value (instead of using `setFlowSM`). Also see [`Flow Control`](#flowcontrol).
+For convenience the flow can be defined with the name of a [preset](#Presets) as return value (its `setFlowSM` part is applied, instead of calling `setFlowSM`). Also see [`Flow Control`](#flowcontrol).
 
 **Example**
 
@@ -213,55 +226,53 @@ FuncsSM = {
 }
 ```
 
-### TextsSM<a name="TextsSM"></a>
-!!!!!!!!!!!!!!!!!!!!!!!!!!!
-
-```lua
-TextsSM = {
-    textsObjectSM = "guid",
-    textsOffsetSM = vector(0, 0, 0),
-    init={
-        prev= {"Scripted Setup - Press Button", "The setup is done step-by-step"}
-        },
-    setup={
-        prev= {"- Standby -", "Suggested elements are being placed."},
-        after= {"Finalize Setup", "Optional: Change or remove randomly placed items on the board."}
-        },
-}
-```
-
 ## Function Summary
 
-| Function | Description | Return | Prefs
+| Function | Description | Return | Pres
 |---|---|---|---|
-| [`addExceptionSM(!!!!!!!!!)`](#addExceptionSM) | Registers an exception (notification, warning, or error) which can display a dialog and may also define how the SM will advance. Also see [Exceptions](#Exceptions). | - | -
-| [`getExceptionSM()`](#getExceptionSM) | Returns 1) the history (exceptions) as table of sub-tables (one for each exception: `{type=, description=, severity=, special=}`), and 2) the highest severity rating of all exceptions. | 1) [tab{}]<br>2) [num] | -
-| [`getFlagSM()`](#flags) | 
-| `getFlowIndexSM(state=current state [str])` | Returns the index number of the specified (or current) state within `FlowSM`.<br>* `false`: If not found<br>* `0`: SM never run<br>* `-1`: SM finished | [num] | -
-| `getFlowNameSM(stateindex=current state [num])` | Returns the id (name) of the specified (or current) state within `FlowSM`.<br>* `false`: If index is out of bounds<br>* `""`: if SM never run or is finished | [str] | -
-| [`getStateSM()`](#stateinfo) | Returns 1) the "current state" (string) and 2) a table with all [`state parameters`](#stateinfo) `{prev, state, next, advance, restart, onload}`. | 1) [str]<br>2) [tab] | -
+| [<code>addExceptionSM{preset= <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">, type= <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">, text= <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">, data= <img alt="var" src="badges/default-var-e0e270-14-s-0_05.svg" height="15" align="absmiddle">}</code>](#addExceptionSM) | Records an exception (core's `addException`) and applies the `setFlowSM` part of the preset according to the severity rule; `addExceptionSM("hold")` alone takes everything from the preset. Also see [Exceptions](#Exceptions). | <img alt="tab" src="badges/default-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle"> | Preset
+| [`getExceptionsSM()`](#Exceptions) | Returns 1) the exceptions collected since the current state started (entries as in core) and 2) the highest severity of them (0 if none). | 1) <img alt="tab{}" src="badges/default-tab-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle"><br>2) <img alt="num" src="badges/default-num-DDA6A1-14-s-0_05.svg" height="15" align="absmiddle"> | -
+| [<code>getFlagSM(name <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">)</code>](#flags) | Returns the value of a flag, `nil` if not set. | <img alt="var" src="badges/default-var-e0e270-14-s-0_05.svg" height="15" align="absmiddle"> | -
+| <code>getFlowIndexSM(state=current state <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">)</code> | Returns the index number of the specified (or current) state within `FlowSM`.<br>* `false`: If not found<br>* `0`: SM never run<br>* `-1`: SM finished | <img alt="num" src="badges/default-num-DDA6A1-14-s-0_05.svg" height="15" align="absmiddle"> | -
+| <code>getFlowNameSM(stateindex=current state <img alt="num" src="badges/default-num-DDA6A1-14-s-0_05.svg" height="15" align="absmiddle">)</code> | Returns the id (name) of the specified (or current) state within `FlowSM`.<br>* `false`: If index is out of bounds<br>* `""`: if SM never run or is finished | <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle"> | -
+| [`getStateSM()`](#stateinfo) | Returns 1) the "current state" (string) and 2) a table with all [`state parameters`](#stateinfo) `{prev, state, next, advance, restart, onload}`. | 1) <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle"><br>2) <img alt="tab" src="badges/default-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle"> | -
 | `isLockedSM()` | Returns `true` if the SM is currently locked, i.e. `smRun` will do nothing. Usually this is while the SM is running (main exceptions are dialogs).
-| `isOrAfterFlowSM(state [str])` | Returns `true` if current state is equal to or past the specified state within `FlowSM`, `false` if it is before. Returns `nil` if either the current or the specified states are not found in `FlowSM`. | [bool] | -
-| `isRunningSM()` | Returns `true` if a state is currently running, false if in sleep mode. | [bool] | -
-| `isFinishedSM()` | Returns `true` if the last state has run (SM is permanently inactive). | [bool] | -
+| <code>isOrAfterFlowSM(state <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">)</code> | Returns `true` if current state is equal to or past the specified state within `FlowSM`, `false` if it is before. Returns `nil` if either the current or the specified states are not found in `FlowSM`. | <img alt="bool" src="badges/default-bool-CBB3BE-14-s-0_05.svg" height="15" align="absmiddle"> | -
+| `isRunningSM()` | Returns `true` if a state is currently running, false if in sleep mode. | <img alt="bool" src="badges/default-bool-CBB3BE-14-s-0_05.svg" height="15" align="absmiddle"> | -
+| `isFinishedSM()` | Returns `true` if the last state has run (SM is permanently inactive). | <img alt="bool" src="badges/default-bool-CBB3BE-14-s-0_05.svg" height="15" align="absmiddle"> | -
 | `lockSM()` | If used while a state is running it serves as a flag to keep the SM locked after the state has finished (e.g. for dialogs). If used while in sleep mode the SM is locked, so a new state cannot be started. | - | -
-| [`setFlagSM()`](#flags) | 
-| [`setFlowSM(next [str/num], advance [bool], restart [bool/num], onload [bool])`](#stateinfo) | This is the only way you should use to set the next state or to control the flow (except for return value of `FuncsSM` function). Any specified parameter (not nil) will override any default values (e.g. `FlowSM`) when the next state is determined (forced behavior). | - | -
-| [`runSM(speed [num])`](#flowcontrol) | Runs the current state's function (`FuncsSM`) in a coroutine. This is the only way to start the SM. The state is only run, if no other state is currently running. After the state has finished the next state may be called immediately depending on `speed`. | - | -
-| `unlockSM()` | Unlocks the SM so a new state can be started. Note: Only use this if no state is running, otherwise this will be ignored. Returns `true` if the lock was successful, otherwise `false`. | [bool] | -
+| [<code>onEventSM(event <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">, fn <img alt="func" src="badges/default-func-E07551-14-s-0_05.svg" height="15" align="absmiddle">)</code>](#Events) | Registers a handler `fn(event, stateinfo)` for `start`, `end` or `sleep`. | - | -
+| [<code>setFlagSM(name <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">, value=true <img alt="var" src="badges/default-var-e0e270-14-s-0_05.svg" height="15" align="absmiddle">)</code>](#flags) | Sets a flag (any value); `false`/`nil` deletes it. | - | -
+| [<code>setFlowSM{next= <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">&vert;<img alt="num" src="badges/default-num-DDA6A1-14-s-0_05.svg" height="15" align="absmiddle">, advance= <img alt="bool" src="badges/default-bool-CBB3BE-14-s-0_05.svg" height="15" align="absmiddle">, restart= <img alt="bool" src="badges/default-bool-CBB3BE-14-s-0_05.svg" height="15" align="absmiddle">&vert;<img alt="num" src="badges/default-num-DDA6A1-14-s-0_05.svg" height="15" align="absmiddle">, onload= <img alt="bool" src="badges/default-bool-CBB3BE-14-s-0_05.svg" height="15" align="absmiddle">}</code>](#stateinfo) | This is the only way you should use to set the next state or to control the flow (except for return value of `FuncsSM` function). Named parameters only. Any specified parameter (not nil) will override any default values (e.g. `FlowSM`) when the next state is determined (forced behavior). | - | Prese 
+| [<code>runSM(speed <img alt="num" src="badges/default-num-DDA6A1-14-s-0_05.svg" height="15" align="absmiddle">)</code>](#flowcontrol) | Runs the current state's function (`FuncsSM`) in a coroutine. This is the only way to start the SM. The state is only run, if no other state is currently running. After the state has finished the next state may be called immediately depending on `speed`. | - | -
+| `unlockSM()` | Unlocks the SM so a new state can be started. Note: Only use this if no state is running, otherwise this will be ignored. Returns `true` if the lock was successful, otherwise `false`. | <img alt="bool" src="badges/default-bool-CBB3BE-14-s-0_05.svg" height="15" align="absmiddle"> | -
+
+***Pres: `Y`** = Prefs & Presets supported (all params); **`{params}`** = Presets all & named Prefs parameters supported; **`Preset`** = Only Presets, no Prefs; **`-`** = None supported*
 
 ## Function Details
 
-### addExceptionSM(...)<a name="addExceptionSM"></a>
-This should work like todays addUIStateException. Description can mostly taken from this.
+### addExceptionSM(...)<a id="addExceptionSM"></a>
+
+Records an exception and lets it influence the flow. See [Exceptions](#Exceptions) for the severity rule. The parameters are a table (or a preset name alone, see [`argsRTF`](core.md#argsRTF)).
 
 **Parameters**
 
-* **``**:
+* **`preset`** <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">: The name of a [preset](#Presets); its `setFlowSM` part is applied (subject to the severity rule), its `addException` part gives the defaults for the following parameters. `nil`: no influence on the flow (the exception is only recorded and shown).
+* **`type`** <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">: The exception type (`error`, `note`, `info`, see core's [`exceptionTypesRTF`](core.md#Exceptions)). Default: the preset's `addException.type`, else `note`.
+* **`text`** <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">: The text shown to the players and kept with the exception.
+* **`data`** <img alt="var" src="badges/default-var-e0e270-14-s-0_05.svg" height="15" align="absmiddle">: Anything to keep with the exception (optional).
 
 **Return**
 
-* **``**:
+* The exception entry `{type=, severity=, title=, color=, text=, data=}`.
+
+**Example**
+
+```lua
+addExceptionSM{preset="hold", type="error", text="No location could be found. Please place one manually on the setup board."}
+addExceptionSM{preset="rerun", type="note", text="Objective 2 is missing. Place a deck on the setup board, or one will be chosen randomly."}
+-- with PresetsRTF.rerun = {setFlowSM={next="setupboard"}}
+```
 
 
 # Internal
@@ -270,18 +281,20 @@ This should work like todays addUIStateException. Description can mostly taken f
 
 | Variable | Description | Type
 |---|---|---|
-| `lockedSM` | Is true if the SM is running, otherwise false (is used for `isRunningSM`). | [bool]
-| `persistSM` | A **persistent** [(see module **core**)](core.md#persistentDataRTF) table to store data for the SM. | [tab]
-| [`persistSM.state = {prev, state, next, advance, restart, onload}`](#persistSM.state) | All info for the current state. | [tab]
+| `lockedSM` | Is true if the SM is running, otherwise false (is used for `isRunningSM`). | <img alt="bool" src="badges/default-bool-CBB3BE-14-s-0_05.svg" height="15" align="absmiddle">
+| `persistSM` | A **persistent** [(see module **core**)](core.md#persistentDataRTF) table to store data for the SM. | <img alt="tab" src="badges/default-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle">
+| [`persistSM.state = {prev, state, next, advance, restart, onload}`](#persistSM.state) | All info for the current state. | <img alt="tab" src="badges/default-tab-c1c1c1-14-s-0_05.svg" height="15" align="absmiddle">
 
-### persistSM.state<a name="persistSM.state"></a>
+### persistSM.state<a id="persistSM.state"></a>
 
 ## Function Summary
 
-| Function | Description | Return | Prefs
+| Function | Description | Return | Pres
 |---|---|---|---|
-| `advanceStateSM(speed [num])` | The code actually determining the next state (and may also call runSM() if restart~=false). It needs to be a separate function as it is called by runSM() after a state is finished and by a dialog when pressing OK. | - | -
-| `onSaveLoadFuncsRTF.statemachine(event [str])` | Runs the the SM if the current state has `onload=true` (the function has `onSaveLoadFuncsRTF.order.statemachine = 190`). | - | -
+| <code>advanceStateSM(speed <img alt="num" src="badges/default-num-DDA6A1-14-s-0_05.svg" height="15" align="absmiddle">)</code> | The code actually determining the next state (and may also call runSM() if restart~=false). It needs to be a separate function as it is called by runSM() after a state is finished and by a dialog when pressing OK. | - | -
+| <code>onSaveLoadFuncsRTF.statemachine(event <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">)</code> | Runs the the SM if the current state has `onload=true` (the function has `onSaveLoadFuncsRTF.order.statemachine = 190`). | - | -
+
+***Pres: `Y`** = Prefs & Presets supported (all params); **`{params}`** = Presets all & named Prefs parameters supported; **`Preset`** = Only Presets, no Prefs; **`-`** = None supported*
 
 ## Functions
 
@@ -289,8 +302,8 @@ This should work like todays addUIStateException. Description can mostly taken f
 
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!
 Advances to the next state. This should only be called by runSM after a state has finished.
-* **`advance=true`** [bool]: If true the current (pending) state is set to `next` or to the next state as defined in `FlowSM`. If this does not resolve to a valid state (i.e. a corresponding function in `FuncsSM` is present, or it exists in `FlowSM`) the state is set to empty and the SM will not run.
-* **`next`** [str]: If advance is true and next specifies a valid state (checked like above) it is set as current
+* **`advance=true`** <img alt="bool" src="badges/default-bool-CBB3BE-14-s-0_05.svg" height="15" align="absmiddle">: If true the current (pending) state is set to `next` or to the next state as defined in `FlowSM`. If this does not resolve to a valid state (i.e. a corresponding function in `FuncsSM` is present, or it exists in `FlowSM`) the state is set to empty and the SM will not run.
+* **`next`** <img alt="str" src="badges/default-str-BDCFAF-14-s-0_05.svg" height="15" align="absmiddle">: If advance is true and next specifies a valid state (checked like above) it is set as current
 
 
 # Overhaul
@@ -306,6 +319,11 @@ Advances to the next state. This should only be called by runSM after a state ha
 * doneUIStateMachine -> isFinishedSM
 * isUIState -> dropped
 * isOrAfterUIState -> isOrAfterFlowSM
+* setUIFlag/getUIFlag -> setFlagSM/getFlagSM (without the per-state scope)
+* addUIStateException/getUIStateExceptions -> addExceptionSM/getExceptionsSM (the list is cleared when a state starts; removeUIStateExit dropped)
+* UIExceptions -> PresetsRTF (`setFlowSM` and `addException` parts); the `goback` preset is dropped: an exception names the state to run again (`next="setupboard"`)
+* UIStateTxt -> PresetsRTF.<state>.texts, shown by the game's event handlers (setSetupButtonText)
+* runUIStateMachineOnLoad -> onSaveLoadFuncsRTF.statemachine
 
 ## Additional Info
 
@@ -315,4 +333,4 @@ Advances to the next state. This should only be called by runSM after a state ha
 
 ## Test harness
 
-`statemachine_test.lua`: a flow of dummy states recording their calls; cases: default order, jump by return value, `"wait"`/`"end"`, speed rule (0/1/true), `onload` with a saved record, exceptions (hold, next=id), flags across `resetSM`, a custom `FlowSM`/`FuncsSM` joined (after/before/replace/merge, string ids), lockout while running, unlock after 3 s. Run via Execute, PASS/FAIL per case.
+`statemachine_test.lua`: a flow of dummy states recording their calls; cases: default order, jump by return value, `"hold"`/`"finish"`, speed rule (0/1/true), `onload` with a saved record, exceptions (hold, next=id, severity rule), flags across a reset, events (start/end/sleep, several handlers, a failing handler), `preset=` in `FlowSM`, a custom `FlowSM`/`FuncsSM` joined (after/before/replace/merge, string ids), lockout while running, unlock. Run via Execute, PASS/FAIL per case.

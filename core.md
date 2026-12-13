@@ -1,4 +1,3 @@
-<script src="https://gist.github.com/grahamwhiteuk/3f8eaebb861bb0a4196fa172e6fa46ec.js"></script>
 # Core
 
 The core module has essential helper functions often used in other modules, but may be helpful on their own.

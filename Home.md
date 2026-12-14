@@ -10,7 +10,7 @@ The following modules are included:
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Module&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Purpose
 |---|---|
-| <a href="./core"><img alt="**core**" src="badges/file-core-666666-19.6-s0_1-b.svg" height="22" align="absmiddle"></a> | Basic functions used by all other modules, e.g. `...`
+| <a href="./core"><img alt="**core**" src="badges/file-core-666666-19.6-s0_1-b.svg" height="22" align="absmiddle"></a> | Basic functions used by all other modules
 | [**object**](object.md) | Functions for manipulating objects, finding objects, getting infos of objects, etc.
 | <a href="./dialog"><img alt="**dialog**" src="badges/file-dialog-AD1E50-19.6-s0_1-b.svg" height="22" align="absmiddle"></a> | The basic function is to automatically collect the dialog choices in a table. I also allows for more graphical dialogs, i.e. replacing a checkbox, radio buttons, multi-state buttons with images in a quite easy way. Furthermore it is possible to create dynamically generated dialogs where parts of are hidden depending on other selections.
 | <a href="./statemachine"><img alt="**statemachine**" src="badges/file-statemachine-1489B7-19.6-s0_1-b.svg" height="22" align="absmiddle"></a> | Enables to run smaller code packages (states) and wait between each of them until the players trigger the next. Typical examples are interactive setup procedures (table is prepared, a dialog is shown, further things are prepared depending on the dialog choices), or different phases within a player turn.

@@ -1,5 +1,5 @@
 <details open>
-<summary><a href="Home"><b>Home</b></a></summary>
+<summary><h3><a href="Home">Home</a></h3></summary>
 
 * [Overview](Home#overview)
 * [How to Start](Home#how-to-start)
@@ -15,7 +15,7 @@
 </details>
 
 <details open>
-<summary><a href="core"><b>Core</b></a></summary>
+<summary><h3><a href="core">Core</a></h3></summary>
 
 * [Core Concepts](core#core-concepts)
   * [Preferences](core#preferences)
@@ -40,13 +40,13 @@
 </details>
 
 <details open>
-<summary><a href="dialog"><b>Dialog</b></a></summary>
+<summary><h3><a href="dialog">Dialog</a></h3></summary>
 
 * [UI XML of modules and addons](dialog#ui-xml-of-modules-and-addons)
 </details>
 
 <details open>
-<summary><a href="statemachine"><b>State Machine</b></a></summary>
+<summary><h3><a href="statemachine">State Machine</a></h3></summary>
 
 * [Core Concept - How the State Machine works](statemachine#core-concept---how-the-state-machine-works)
   * [Principles](statemachine#principles)
@@ -73,10 +73,10 @@
 * [Test harness](statemachine#test-harness)
 </details>
 
-<a href="dev"><b>Dev</b></a>
+<h3><a href="dev">Dev</a></h3>
 
 <details open>
-<summary><a href="addons"><b>Addons</b></a></summary>
+<summary><h3><a href="addons">Addons</a></h3></summary>
 
 * [joinTree](addons#jointree)
 * [Data joins, code does not](addons#data-joins-code-does-not)
